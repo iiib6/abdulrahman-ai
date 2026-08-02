@@ -105,25 +105,33 @@
         <div class="blob blob-2"></div>
       </div>
 
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full grid lg:grid-cols-2 gap-12 items-center">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <!-- Text CTA -->
-        <div data-reveal>
+        <div data-reveal class="order-2 lg:order-1 text-center lg:text-start">
+          <!-- Mobile portrait: circular avatar -->
+          <div class="flex justify-center lg:hidden mb-6" data-reveal>
+            <div class="relative">
+              <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-[var(--accent-1)] to-[var(--accent-2)] opacity-30 blur-2xl"></div>
+              <img src="assets/img/abood-profile.png" alt="عـبـود" class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover object-top border-3 border-[var(--accent-1)] shadow-2xl">
+            </div>
+          </div>
+
           <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-snug mt-2">
             <span data-text="heroGreeting">هلا، أنا</span> <span class="gradient-text" data-text="heroName">عـبـود</span>
           </h1>
 
-          <div class="font-display text-xl sm:text-2xl font-bold mt-5 min-h-[48px] flex items-center flex-wrap gap-1">
+          <div class="font-display text-xl sm:text-2xl font-bold mt-5 min-h-[48px] flex items-center justify-center lg:justify-start flex-wrap gap-1">
             <span class="text-[var(--muted)] me-2" data-text="typingPrefix">أشتغل بـ</span>
             <span id="typing-text" class="gradient-text"></span>
             <span class="caret"></span>
           </div>
 
-          <p class="mt-6 text-base sm:text-lg text-[var(--muted)] leading-loose max-w-xl" data-text="heroBio">
+          <p class="mt-6 text-base sm:text-lg text-[var(--muted)] leading-loose max-w-xl mx-auto lg:mx-0" data-text="heroBio">
             أنا عبود، مبرمج مواقع إلكترونية من العراق. أسوي ويبسايتات وتطبيقات ويب
             بأحدث التقنيات وأحلى شكل، وأهتم بأدق التفاصيل عشان تسلم شغل يخليك تفخر بيه.
           </p>
 
-          <div class="flex flex-wrap gap-4 mt-9">
+          <div class="flex flex-wrap gap-4 mt-9 justify-center lg:justify-start">
             <a href="#projects" class="btn-primary">
               <span data-text="ctaPrimary">شوف شغلي</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -132,8 +140,8 @@
           </div>
         </div>
 
-        <!-- Hero visual: Abood Personal Portrait Card -->
-        <div class="hidden lg:flex items-center justify-center" data-reveal style="--reveal-delay: 150ms">
+        <!-- Hero visual: Abood Personal Portrait Card (Desktop only) -->
+        <div class="hidden lg:flex items-center justify-center order-2" data-reveal style="--reveal-delay: 150ms">
           <div class="relative w-80 sm:w-96 hero-portrait-frame">
             <!-- Ambient Glow -->
             <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[var(--accent-1)] to-[var(--accent-2)] opacity-25 blur-3xl"></div>

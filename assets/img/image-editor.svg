@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="c" cx=".8" cy=".2" r=".75">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p" cx=".15" cy=".85" r=".75">
+      <stop offset="0%" stop-color="#d946ef" stop-opacity=".4"/>
+      <stop offset="100%" stop-color="#d946ef" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#d946ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="840" fill="#0a0e17"/>
+  <rect width="1200" height="840" fill="url(#g)"/>
+  <rect width="1200" height="840" fill="url(#c)"/>
+  <rect width="1200" height="840" fill="url(#p)"/>
+  <g transform="translate(480 260)" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-170" y="70" width="340" height="220" rx="24" fill="#121a2e" fill-opacity=".9" stroke="url(#line)" stroke-width="2"/>
+    <rect x="-130" y="-70" width="260" height="220" rx="24" fill="#121a2e" fill-opacity=".9" stroke="#22d3ee" stroke-opacity=".55" stroke-width="2"/>
+    <rect x="-90" y="-210" width="180" height="220" rx="24" fill="#121a2e" fill-opacity=".9" stroke="#d946ef" stroke-opacity=".55" stroke-width="2"/>
+    <circle cx="-40" cy="-120" r="16" fill="none" stroke="#d946ef" stroke-width="3"/>
+    <circle cx="-40" cy="-120" r="6" fill="#d946ef"/>
+    <line x1="-70" y1="-20" x2="10" y2="-20" stroke="#d946ef" stroke-opacity=".7" stroke-width="8"/>
+    <line x1="-70" y1="30" x2="-20" y2="30" stroke="#22d3ee" stroke-opacity=".7" stroke-width="8"/>
+  </g>
+  <g transform="translate(600 720)" fill="none" stroke="#94a3b8" stroke-opacity=".4" stroke-width="6" stroke-linecap="round">
+    <line x1="-220" y1="0" x2="220" y2="0"/>
+    <circle cx="-130" cy="0" r="12" fill="#0a0e17" stroke="#22d3ee"/>
+    <circle cx="0" cy="0" r="12" fill="#0a0e17" stroke="#d946ef"/>
+    <circle cx="130" cy="0" r="12" fill="#0a0e17" stroke="#8b5cf6"/>
+  </g>
+</svg>

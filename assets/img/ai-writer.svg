@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="c" cx=".2" cy=".15" r=".7">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p" cx=".85" cy=".85" r=".7">
+      <stop offset="0%" stop-color="#d946ef" stop-opacity=".4"/>
+      <stop offset="100%" stop-color="#d946ef" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#d946ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="840" fill="#0a0e17"/>
+  <rect width="1200" height="840" fill="url(#g)"/>
+  <rect width="1200" height="840" fill="url(#c)"/>
+  <rect width="1200" height="840" fill="url(#p)"/>
+  <rect x="260" y="200" width="400" height="190" rx="24" fill="#121a2e" fill-opacity=".8" stroke="url(#line)" stroke-width="2"/>
+  <rect x="540" y="330" width="400" height="190" rx="24" fill="#121a2e" fill-opacity=".8" stroke="#8b5cf6" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="300" y="500" width="320" height="80" rx="16" fill="#8b5cf6" fill-opacity=".15" stroke="#a78bfa" stroke-width="1.5"/>
+  <rect x="480" y="600" width="320" height="80" rx="16" fill="#d946ef" fill-opacity=".12" stroke="#d946ef" stroke-width="1.5"/>
+  <g stroke="#e9d5ff" stroke-opacity=".7" stroke-width="10" stroke-linecap="round">
+    <line x1="340" y1="250" x2="520" y2="250"/>
+    <line x1="340" y1="295" x2="470" y2="295"/>
+    <line x1="620" y1="380" x2="800" y2="380"/>
+    <line x1="620" y1="425" x2="750" y2="425"/>
+  </g>
+  <path d="M950 190l14 38 38 14-38 14-14 38-14-38-38-14 38-14z" fill="#d946ef" fill-opacity=".85"/>
+  <path d="M210 640l12 32 32 12-32 12-12 32-12-32-32-12 32-12z" fill="#22d3ee" fill-opacity=".7"/>
+</svg>

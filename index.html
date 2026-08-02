@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عـبـود | مطور ويب ومنظومات ذكاء اصطناعي</title>
+  <meta name="description" content="معرض أعمال عبود — مطور ويب ومنظومات ذكاء اصطناعي. مواقع، أنظمة ذكية، وأتمتة.">
+  <meta name="author" content="عـبـود">
+  <meta name="theme-color" content="#090D16">
+  <meta property="og:title" content="عـبـود | مطور ويب ومنظومات ذكاء اصطناعي">
+  <meta property="og:description" content="معرض أعمال عبود — مطور ويب ومنظومات ذكاء اصطناعي. مواقع، أنظمة ذكية، وأتمتة.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_IQ">
+  <meta property="og:image" content="assets/img/abood-logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/img/abood-logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Alexandria", "Tajawal", "sans-serif"],
+            body: ["Alexandria", "Tajawal", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="font-body antialiased">
+
+  <!-- ============ Header ============ -->
+  <header id="header">
+    <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="assets/img/abood-logo.png" alt="شعار عـبـود" class="logo-img w-10 h-10 object-contain rounded-full shadow-md">
+        <span class="font-display text-xl font-extrabold tracking-tight">عـبـود</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" class="nav-link active">الرئيسية</a>
+        <a href="#about" class="nav-link">عني</a>
+        <a href="#services" class="nav-link">الخدمات</a>
+        <a href="#projects" class="nav-link">شغلي</a>
+        <a href="#contact" class="nav-link">تواصل وياي</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" class="icon-btn" aria-label="تبديل الوضع الليلي / النهاري">
+          <span id="icon-sun">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span id="icon-moon" class="hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+        </button>
+        <button id="menu-btn" class="icon-btn md:hidden" aria-label="فتح القائمة">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ Mobile menu ============ -->
+  <div id="mobile-menu" class="mobile-menu hidden fixed inset-0 z-[60] md:hidden">
+    <div class="flex items-center justify-between px-5 h-20">
+      <span class="font-display text-xl font-extrabold">عـبـود</span>
+      <button id="menu-close" class="icon-btn" aria-label="إغلاق القائمة">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col items-center gap-7 mt-14">
+      <a href="#home" class="nav-link font-display text-2xl font-bold">الرئيسية</a>
+      <a href="#about" class="nav-link font-display text-2xl font-bold">عني</a>
+      <a href="#services" class="nav-link font-display text-2xl font-bold">الخدمات</a>
+      <a href="#projects" class="nav-link font-display text-2xl font-bold">شغلي</a>
+      <a href="#contact" class="nav-link font-display text-2xl font-bold">تواصل وياي</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ============ Hero Section ============ -->
+    <section id="home" class="relative min-h-[calc(100vh-80px)] flex items-center py-12 overflow-hidden">
+      <div class="absolute inset-0 -z-10">
+        <div class="grid-bg"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Text CTA -->
+        <div data-reveal>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-snug mt-2">
+            <span data-text="heroGreeting">هلا، أنا</span> <span class="gradient-text" data-text="heroName">عـبـود</span>
+          </h1>
+
+          <div class="font-display text-xl sm:text-2xl font-bold mt-5 min-h-[48px] flex items-center flex-wrap gap-1">
+            <span class="text-[var(--muted)] me-2" data-text="typingPrefix">أشتغل بـ</span>
+            <span id="typing-text" class="gradient-text"></span>
+            <span class="caret"></span>
+          </div>
+
+          <p class="mt-6 text-base sm:text-lg text-[var(--muted)] leading-loose max-w-xl" data-text="heroBio">
+            أنا عبود، مبرمج مواقع إلكترونية من العراق. أسوي ويبسايتات وتطبيقات ويب
+            بأحدث التقنيات وأحلى شكل، وأهتم بأدق التفاصيل عشان تسلم شغل يخليك تفخر بيه.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mt-9">
+            <a href="#projects" class="btn-primary">
+              <span data-text="ctaPrimary">شوف شغلي</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn-ghost" data-text="ctaSecondary">تواصل وياي</a>
+          </div>
+        </div>
+
+        <!-- Hero visual: Abood Personal Portrait Card -->
+        <div class="hidden lg:flex items-center justify-center" data-reveal style="--reveal-delay: 150ms">
+          <div class="relative w-80 sm:w-96 hero-portrait-frame">
+            <!-- Ambient Glow -->
+            <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[var(--accent-1)] to-[var(--accent-2)] opacity-25 blur-3xl"></div>
+            
+            <!-- Glass Portrait Card -->
+            <div class="relative glass rounded-3xl p-3 border border-[var(--border)] shadow-2xl overflow-hidden group">
+              <div class="relative aspect-[3/4] rounded-2xl overflow-hidden">
+                <img src="assets/img/abood-profile.png" alt="مطور الويب والذكاء الاصطناعي عـبـود" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="absolute bottom-7 left-1/2 -translate-x-1/2 text-[var(--muted)] animate-bounce" aria-label="مرر للأسفل">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ Services Section ============ -->
+    <section id="services" class="py-24 relative border-t border-[var(--border)]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-14" data-reveal>
+          <span class="text-sm font-bold text-[var(--accent-1)] tracking-widest">خدماتي</span>
+          <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3">شنو أقدم لك كـ حلول؟</h2>
+          <p class="text-[var(--muted)] mt-5 max-w-xl mx-auto leading-relaxed">أنظمة ذكية وأتمتة متكاملة ترفع مبيعاتك وتوفر وقتك وجهدك</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-7">
+          <!-- Service 1 -->
+          <div class="glass rounded-2xl p-7 sm:p-8 flex flex-col gap-5 border border-[var(--border)] hover:border-[var(--accent-1)] transition-all duration-300 group hover:-translate-y-2" data-reveal>
+            <div class="w-14 h-14 rounded-2xl bg-[color-mix(in_srgb,var(--accent-1)_15%,transparent)] border border-[color-mix(in_srgb,var(--accent-1)_30%,transparent)] flex items-center justify-center text-[var(--accent-1)] group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-extrabold text-[var(--text)]">بناء البوتات والمساعدات الذكية</h3>
+              <p class="text-sm text-[var(--muted)] leading-relaxed mt-2.5">
+                تصميم وتطوير بوتات واتساب وتيليجرام وويب ذكية ترد على العملاء 24/7، تصنف الاستفسارات، وتربط المبيعات مباشرة بقواعد البيانات.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-2">
+              <span class="tech-tag">WhatsApp Bots</span>
+              <span class="tech-tag">Telegram</span>
+              <span class="tech-tag">OpenAI API</span>
+              <span class="tech-tag">Automated Support</span>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="glass rounded-2xl p-7 sm:p-8 flex flex-col gap-5 border border-[var(--border)] hover:border-[var(--accent-1)] transition-all duration-300 group hover:-translate-y-2" data-reveal style="--reveal-delay: 100ms">
+            <div class="w-14 h-14 rounded-2xl bg-[color-mix(in_srgb,var(--accent-1)_15%,transparent)] border border-[color-mix(in_srgb,var(--accent-1)_30%,transparent)] flex items-center justify-center text-[var(--accent-1)] group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-extrabold text-[var(--text)]">أتمتة العمليات وسير العمل (AI Automation)</h3>
+              <p class="text-sm text-[var(--muted)] leading-relaxed mt-2.5">
+                تحويل الإجراءات الورقية والتكرارية في شركتك إلى أنظمة أتمتة سحابية سريعة توفر مئات الساعات وتمنع الأخطاء البشرية.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-2">
+              <span class="tech-tag">n8n</span>
+              <span class="tech-tag">Webhooks</span>
+              <span class="tech-tag">Google Sheets API</span>
+              <span class="tech-tag">CRM Integration</span>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="glass rounded-2xl p-7 sm:p-8 flex flex-col gap-5 border border-[var(--border)] hover:border-[var(--accent-1)] transition-all duration-300 group hover:-translate-y-2" data-reveal style="--reveal-delay: 150ms">
+            <div class="w-14 h-14 rounded-2xl bg-[color-mix(in_srgb,var(--accent-1)_15%,transparent)] border border-[color-mix(in_srgb,var(--accent-1)_30%,transparent)] flex items-center justify-center text-[var(--accent-1)] group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-extrabold text-[var(--text)]">تطوير المواقع والتطبيقات المتكاملة</h3>
+              <p class="text-sm text-[var(--muted)] leading-relaxed mt-2.5">
+                تصميم وتطوير مواقع وتطبيقات ويب سريعة جداً، جذابة، متوافقة مع جميع الشاشات والهواتف، ومبنية بأحدث التقنيات السحابية.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-2">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="glass rounded-2xl p-7 sm:p-8 flex flex-col gap-5 border border-[var(--border)] hover:border-[var(--accent-1)] transition-all duration-300 group hover:-translate-y-2" data-reveal style="--reveal-delay: 200ms">
+            <div class="w-14 h-14 rounded-2xl bg-[color-mix(in_srgb,var(--accent-1)_15%,transparent)] border border-[color-mix(in_srgb,var(--accent-1)_30%,transparent)] flex items-center justify-center text-[var(--accent-1)] group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-extrabold text-[var(--text)]">ربط الأنظمة والـ APIs المتعددة</h3>
+              <p class="text-sm text-[var(--muted)] leading-relaxed mt-2.5">
+                ربط المنصات والمتاجر والأنظمة المختلفة ببعضها للعمل بانسجام تام ومزامنة البيانات لحظياً بدون الحاجة لإدخال يدوي.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-2">
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">Database Sync</span>
+              <span class="tech-tag">Custom Webhooks</span>
+              <span class="tech-tag">Backend Integrations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section id="projects" class="py-24 relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-12" data-reveal>
+          <span class="text-sm font-bold text-[var(--accent-1)] tracking-widest" data-text="projectsLabel">شغلي</span>
+          <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3" data-text="projectsTitle">مشاريعي</h2>
+          <p class="text-[var(--muted)] mt-5 max-w-xl mx-auto leading-relaxed" data-text="projectsSubtitle">هاي عيّنة من شغلي — ويبسايتات وأدوات ذكاء اصطناعي سويتها بشغف. انكب على أي صورة عشان تشوفها أكبر.</p>
+        </div>
+
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section id="about" class="py-24 relative">
+      <div class="absolute inset-0 -z-10 overflow-hidden">
+        <div class="blob blob-1" style="opacity: .3"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-12" data-reveal>
+          <span class="text-sm font-bold text-[var(--accent-1)] tracking-widest" data-text="aboutLabel">عني</span>
+          <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3" data-text="aboutTitle">شنو قصتي؟</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+          <div class="glass rounded-2xl p-7 sm:p-9" data-reveal>
+            <div class="flex items-center gap-4 mb-6">
+              <img src="assets/img/abood-profile.png" alt="صورة عـبـود" class="w-14 h-14 rounded-full object-cover object-top border-2 border-[var(--accent-2)] shadow-lg">
+              <div>
+                <h3 class="font-display text-xl font-extrabold" data-text="aboutName">عـبـود</h3>
+                <p class="text-sm text-[var(--accent-1)] font-bold" data-text="aboutRole">مبرمج مواقع إلكترونية</p>
+              </div>
+            </div>
+
+            <p class="text-[var(--muted)] leading-loose" data-text="aboutBio1">
+              أنا عبود، مبرمج مواقع إلكترونية من العراق. من أول ما شفت شغلة الكود
+              عشقت التكنولوجيا، وهسه أشتغل بكل إخلاص عشان أسوي مواقع وتطبيقات
+              تخلي أي حد ينصدم من جمالها وشغلتها المتقنة.
+            </p>
+            <p class="text-[var(--muted)] leading-loose mt-4" data-text="aboutBio2">
+              أشتغل يومياً بأحدث تقنيات الويب والذكاء الاصطناعي، وأحب أتعلم شي
+              جديد كل يوم وأجرب أدوات حديثة عشان أحل المشاكل بطرق مبتكرة.
+            </p>
+
+            <div class="mt-7">
+              <h4 class="font-display font-bold mb-3" data-text="toolsTitle">الأدوات اللي أستخدمها</h4>
+              <div id="tools-list" class="flex flex-wrap gap-2">
+                <span class="tech-tag">Git &amp; GitHub</span>
+                <span class="tech-tag">VS Code</span>
+                <span class="tech-tag">Figma</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Vite</span>
+                <span class="tech-tag">OpenAI API</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-7 sm:p-9" data-reveal style="--reveal-delay: 120ms">
+            <h3 class="font-display text-xl font-extrabold mb-7" data-text="skillsTitle">مهاراتي التقنية</h3>
+            <div id="skills-list" class="flex flex-col gap-4">
+              <div class="p-4 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] flex flex-col gap-3">
+                <h4 class="font-bold text-base text-[var(--text)]">الذكاء الاصطناعي والأتمتة</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">OpenAI API</span>
+                  <span class="tech-tag">n8n</span>
+                  <span class="tech-tag">Webhooks</span>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] flex flex-col gap-3">
+                <h4 class="font-bold text-base text-[var(--text)]">تطوير الواجهات (Frontend)</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">React</span>
+                  <span class="tech-tag">Next.js</span>
+                  <span class="tech-tag">Tailwind CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] flex flex-col gap-3">
+                <h4 class="font-bold text-base text-[var(--text)]">الخوادم والأنظمة (Backend)</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">RESTful APIs</span>
+                  <span class="tech-tag">Database Management</span>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] flex flex-col gap-3">
+                <h4 class="font-bold text-base text-[var(--text)]">أدوات وتصميم</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="tech-tag">UI/UX Design</span>
+                  <span class="tech-tag">Git</span>
+                  <span class="tech-tag">Google Sheets Integration</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section id="contact" class="py-24 relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-12" data-reveal>
+          <span class="text-sm font-bold text-[var(--accent-1)] tracking-widest" data-text="contactLabel">تواصل</span>
+          <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3" data-text="contactTitle">عندك فكرة مشروع تريد تحولها لواقع ذكي؟</h2>
+          <p class="text-[var(--muted)] mt-5 max-w-xl mx-auto leading-relaxed" data-text="contactSubtitle">تواصل وياي هسه</p>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-8 items-stretch">
+          <div class="lg:col-span-2 glass rounded-2xl p-7 sm:p-9 flex flex-col gap-6" data-reveal>
+            <h3 class="font-display text-xl font-extrabold" data-text="contactChannelsTitle">طرق التواصل</h3>
+            <a href="mailto:aboody.alfaloje20@gmail.com" data-mailto class="flex items-center gap-4 group">
+              <span class="icon-btn !w-12 !h-12 group-hover:text-[var(--accent-1)]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <div>
+                <p class="text-sm text-[var(--muted)] font-semibold">البريد الإلكتروني</p>
+                <p class="font-bold font-mono" dir="ltr" data-text="contactEmail">aboody.alfaloje20@gmail.com</p>
+              </div>
+            </a>
+            <div class="flex items-center gap-4">
+              <span class="icon-btn !w-12 !h-12">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <p class="text-sm text-[var(--muted)] font-semibold">التوفر</p>
+                <p class="font-bold" data-text="contactAvailability">متاح للشغل عن بُعد — من أي مكان</p>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-[var(--border)]">
+              <p class="font-display font-bold mb-4" data-text="contactFollowTitle">راسلني على</p>
+              <div class="flex flex-wrap gap-3">
+                <a class="social-link" href="https://www.instagram.com/ihkkt" target="_blank" rel="noopener noreferrer" aria-label="انستغرام">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </a>
+                <a class="social-link" href="https://t.me/iiib6" target="_blank" rel="noopener noreferrer" aria-label="تيليجرام">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </a>
+                <a class="social-link" href="https://www.facebook.com/Aboody.alfaloje20" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a class="social-link" href="mailto:aboody.alfaloje20@gmail.com" data-mailto aria-label="البريد الإلكتروني">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="lg:col-span-3 glass rounded-2xl p-7 sm:p-9 flex flex-col gap-5" data-reveal style="--reveal-delay: 120ms" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contact-name" class="block text-sm font-bold mb-2" data-text="formNameLabel">اسمك</label>
+                <input id="contact-name" type="text" class="form-input" placeholder="اكتب اسمك" data-text-ph="formNamePh" autocomplete="name">
+              </div>
+              <div>
+                <label for="contact-email" class="block text-sm font-bold mb-2" data-text="formEmailLabel">بريدك الإلكتروني</label>
+                <input id="contact-email" type="email" dir="ltr" class="form-input text-left" placeholder="you@example.com" data-text-ph="formEmailPh" autocomplete="email">
+              </div>
+            </div>
+            <div>
+              <label for="contact-message" class="block text-sm font-bold mb-2" data-text="formMessageLabel">رسالتك</label>
+              <textarea id="contact-message" rows="6" class="form-textarea resize-none" placeholder="اكتب رسالتك هنا..." data-text-ph="formMessagePh"></textarea>
+            </div>
+            <button type="submit" class="btn-primary self-start">
+              <span data-text="formButton">أرسل الرسالة</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="border-t border-[var(--border)] py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="assets/img/abood-logo.png" alt="شعار عـبـود" class="logo-img w-10 h-10 object-contain rounded-full shadow-md">
+        <span class="font-display text-lg font-extrabold">عـبـود</span>
+      </a>
+      <p class="text-sm text-[var(--muted)] text-center">© <span id="year"></span> <span data-text="footerOwner">عـبـود</span> — <span data-text="footerText">كل الحقوق محفوظة · مصنوع بحب وكود</span></p>
+      <div class="flex items-center gap-3">
+        <a class="icon-btn !w-10 !h-10" href="https://www.instagram.com/ihkkt" target="_blank" rel="noopener noreferrer" aria-label="انستغرام">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a class="icon-btn !w-10 !h-10" href="https://t.me/iiib6" target="_blank" rel="noopener noreferrer" aria-label="تيليجرام">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </a>
+        <a class="icon-btn !w-10 !h-10" href="https://www.facebook.com/Aboody.alfaloje20" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Lightbox ============ -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="معاينة الصورة">
+    <button id="lb-close" class="lb-btn lb-close" aria-label="إغلاق">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button id="lb-prev" class="lb-btn lb-prev" aria-label="السابق">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <figure class="flex flex-col items-center px-4">
+      <img id="lb-image" src="" alt="">
+      <figcaption id="lb-caption" class="lb-caption"></figcaption>
+    </figure>
+    <button id="lb-next" class="lb-btn lb-next" aria-label="التالي">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ Scroll to top ============ -->
+  <button id="scroll-top" class="icon-btn !w-12 !h-12 text-[var(--accent-1)]" style="border-color: color-mix(in srgb, var(--accent-1) 40%, transparent)" aria-label="العودة للأعلى">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7M12 19V5"/></svg>
+  </button>
+
+  <!-- ============ Toast ============ -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ Floating WhatsApp Button ============ -->
+  <a href="https://wa.me/9647826040476?text=%D9%87%D9%84%D8%A7%20%D8%B9%D9%80%D8%A8%D9%80%D9%88%D8%AF%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%81%D9%83%D8%B1%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-float"
+     aria-label="تواصل عبر الواتساب">
+    <span class="whatsapp-tooltip">راسلني على الواتساب 💬</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+    </svg>
+  </a>
+
+  <!-- Scripts -->
+  <script src="js/projects.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

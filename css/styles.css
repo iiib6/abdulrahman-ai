@@ -38,6 +38,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -46,6 +48,8 @@ body {
   color: var(--text);
   overflow-x: hidden;
   transition: background-color 0.4s ease, color 0.4s ease;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 ::selection {
@@ -62,6 +66,13 @@ body {
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
   border-radius: 99px;
+}
+
+/* Prevent iOS zoom on form focus */
+@supports (-webkit-touch-callout: none) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* ---------- Utilities ---------- */
@@ -808,6 +819,258 @@ body {
 .whatsapp-float:hover .whatsapp-tooltip {
   opacity: 1;
   transform: translateX(0);
+}
+
+/* ============================================================
+   Mobile Responsiveness — Android & iOS
+   ============================================================ */
+
+/* --- Small phones (≤ 380px) --- */
+@media (max-width: 380px) {
+  h1.font-display {
+    font-size: 1.75rem !important;
+    line-height: 1.35;
+  }
+
+  .font-display.text-xl {
+    font-size: 1rem !important;
+  }
+
+  .section-title {
+    font-size: 1.4rem !important;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    padding: 0.75rem 1.3rem;
+    font-size: 0.85rem;
+  }
+
+  .glass {
+    padding: 1rem !important;
+  }
+
+  .tech-tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.55rem;
+  }
+
+  .project-card .cover {
+    height: 160px;
+  }
+}
+
+/* --- Standard phones (≤ 640px) --- */
+@media (max-width: 640px) {
+  /* Header */
+  #header nav {
+    height: 3.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  html {
+    scroll-padding-top: 60px;
+  }
+
+  /* Hero */
+  #home {
+    min-height: calc(100vh - 56px);
+    min-height: calc(100dvh - 56px);
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+  }
+
+  #home h1 {
+    font-size: 2rem !important;
+    line-height: 1.35;
+  }
+
+  #home .text-xl {
+    font-size: 1.05rem !important;
+    min-height: 36px;
+  }
+
+  #home p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  /* Sections */
+  section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .section-title {
+    font-size: 1.5rem !important;
+  }
+
+  /* Service cards */
+  .glass.rounded-2xl {
+    padding: 1.25rem !important;
+  }
+
+  .glass.rounded-2xl h3 {
+    font-size: 1.05rem;
+  }
+
+  /* Contact grid */
+  #contact .grid {
+    gap: 1.2rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 1.5rem 0;
+  }
+
+  footer .max-w-6xl {
+    gap: 1rem;
+  }
+
+  /* Floating buttons: safe-area for iOS */
+  .whatsapp-float {
+    bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: 1rem;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .whatsapp-float svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  #scroll-top {
+    bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: 1.1rem;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  /* Hide WhatsApp tooltip on mobile (touch has no hover) */
+  .whatsapp-tooltip {
+    display: none;
+  }
+
+  /* Lightbox */
+  .lightbox img {
+    max-width: 98vw;
+    max-height: 80vh;
+    border-radius: 0.7rem;
+  }
+
+  .lb-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .lb-close {
+    top: 0.75rem;
+    inset-inline-end: 0.75rem;
+  }
+
+  .lb-prev {
+    inset-inline-start: 0.4rem;
+  }
+
+  .lb-next {
+    inset-inline-end: 0.4rem;
+  }
+
+  /* Email in contact: prevent overflow */
+  .font-mono {
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+
+  /* Scroll-down arrow */
+  #home .absolute.bottom-7 {
+    bottom: 1rem;
+  }
+}
+
+/* --- Tablets (641px – 1024px) --- */
+@media (min-width: 641px) and (max-width: 1024px) {
+  #home h1 {
+    font-size: 2.5rem !important;
+  }
+
+  section {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+}
+
+/* --- Landscape phones --- */
+@media (max-height: 500px) and (orientation: landscape) {
+  #home {
+    min-height: auto;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .blob {
+    display: none;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Bigger tap targets */
+  .nav-link {
+    padding: 0.5rem 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .social-link {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  /* Disable hover effects that feel bad on touch */
+  .project-card:hover {
+    transform: none;
+  }
+
+  .btn-primary:hover {
+    transform: none;
+  }
+
+  .btn-ghost:hover {
+    transform: none;
+  }
+
+  /* Active states instead of hover */
+  .btn-primary:active {
+    transform: scale(0.97);
+    filter: brightness(0.95);
+  }
+
+  .btn-ghost:active {
+    transform: scale(0.97);
+    background: var(--surface-2);
+  }
+
+  .project-card:active {
+    transform: scale(0.98);
+  }
+
+  .social-link:active {
+    transform: scale(0.93);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.92);
+  }
 }
 
 @keyframes pulse-wa {

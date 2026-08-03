@@ -23,7 +23,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 60px 80px;
+      padding: 50px 80px;
       position: relative;
     }
     .badge {
@@ -55,22 +55,17 @@
       color: #e6d8ce;
       line-height: 1.5;
     }
-    .logo-box {
-      width: 310px;
-      height: 310px;
-      border-radius: 36px;
-      background: rgba(45, 9, 20, 0.92);
-      border: 2px solid #e5b869;
+    .right-box {
+      width: 320px;
+      height: 320px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.6);
-      flex-shrink: 0;
     }
-    .logo-svg {
-      width: 210px;
-      height: 210px;
-      color: #e5b869;
+    .logo-svg-main {
+      width: 320px;
+      height: 320px;
     }
   </style>
 </head>
@@ -82,16 +77,32 @@
       <div class="subtitle">مطور ويب ومنظومات ذكاء اصطناعي</div>
       <div class="desc">تطوير مواقع وتطبيقات إلكترونية · أنظمة ذكية · أتمتة العمليات (AI Automation)</div>
     </div>
-    <div class="logo-box">
-      <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <mask id="eye-mask">
-          <circle cx="250" cy="182" r="84" fill="#fff"/>
-          <circle cx="250" cy="182" r="32" fill="#000"/>
-          <rect x="250" y="150" width="120" height="90" fill="#000"/>
-        </mask>
-        <g fill="currentColor" transform="translate(256 256) scale(0.92) translate(-301 -284)">
-          <circle cx="250" cy="182" r="84" mask="url(#eye-mask)"/>
-          <path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/>
+    <div class="right-box">
+      <svg class="logo-svg-main" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+        <defs>
+          <linearGradient id="aboodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e5b869" />
+            <stop offset="50%" stop-color="#f3c97c" />
+            <stop offset="100%" stop-color="#fff7ad" />
+          </linearGradient>
+          <linearGradient id="sandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f3c97c" />
+            <stop offset="100%" stop-color="#fff7ad" />
+          </linearGradient>
+          <radialGradient id="softAmbient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e5b869" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#e5b869" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="85" fill="url(#softAmbient)" />
+        <rect x="20" y="20" width="160" height="160" rx="40" fill="#2d0813" fill-opacity="0.9" stroke="url(#aboodGrad)" stroke-width="2.5" />
+        <g transform="translate(10, 5)">
+          <path d="M 124 70 C 124 52, 106 42, 88 42 C 68 42, 54 54, 54 70 C 54 84, 66 94, 86 96 C 106 98, 124 110, 124 128 C 124 146, 104 158, 80 158 C 58 158, 44 146, 44 130" 
+                stroke="url(#aboodGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 40 90 L 30 98 L 40 106" stroke="url(#sandGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+          <path d="M 138 90 L 148 98 L 138 106" stroke="url(#sandGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+          <circle cx="124" cy="70" r="5" fill="#fff7ad" />
+          <circle cx="80" cy="158" r="5" fill="#e5b869" />
         </g>
       </svg>
     </div>

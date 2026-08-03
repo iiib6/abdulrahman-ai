@@ -53,6 +53,23 @@
   border-color: var(--wine);
 }
 
+/* التوافق مع الخلفية العنابية الداكنة */
+.bg-wine-section .tab-btn {
+  color: rgba(247, 243, 236, 0.8);
+  border-color: rgba(247, 243, 236, 0.25);
+}
+
+.bg-wine-section .tab-btn:hover {
+  color: var(--paper);
+  border-color: var(--gold);
+}
+
+.bg-wine-section .tab-btn.active {
+  color: #21040b;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
 /* Toast بجوار اللوحة */
 .toast {
   z-index: 100;

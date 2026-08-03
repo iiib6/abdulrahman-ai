@@ -87,26 +87,30 @@
   <main>
 
     <!-- ============ Hero Section ============ -->
-    <section id="home" class="relative min-h-[calc(100vh-80px)] flex items-center py-12 overflow-hidden">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+    <section id="home" class="relative min-h-[calc(100vh-80px)] flex items-center py-12 overflow-hidden bg-wine-section">
+      <!-- Watermark logo patterns -->
+      <svg class="section-watermark watermark-top-right" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><mask id="wm-eye-hero1"><circle cx="250" cy="182" r="84" fill="#fff"/><circle cx="250" cy="182" r="32" fill="#000"/><rect x="250" y="150" width="120" height="90" fill="#000"/></mask><g transform="translate(256 256) scale(0.92) translate(-301 -284)"><circle cx="250" cy="182" r="84" mask="url(#wm-eye-hero1)"/><path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/></g></svg>
+      <svg class="section-watermark watermark-bottom-left" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><mask id="wm-eye-hero2"><circle cx="250" cy="182" r="84" fill="#fff"/><circle cx="250" cy="182" r="32" fill="#000"/><rect x="250" y="150" width="120" height="90" fill="#000"/></mask><g transform="translate(256 256) scale(0.92) translate(-301 -284)"><circle cx="250" cy="182" r="84" mask="url(#wm-eye-hero2)"/><path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/></g></svg>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full grid lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
         <!-- Text CTA -->
         <div data-reveal class="order-2 lg:order-1 text-center lg:text-start">
           <!-- Mobile portrait: circular avatar -->
           <div class="flex justify-center lg:hidden mb-6" data-reveal>
-            <img src="assets/img/abood-profile.png" alt="عـبـود" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover object-top border border-[var(--rule)]">
+            <img src="assets/img/abood-profile.png" alt="عـبـود" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover object-top border-2 border-[var(--gold)] shadow-xl">
           </div>
 
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-snug mt-2">
-            <span data-text="heroGreeting">هلا، أنا</span> <span class="gradient-text" data-text="heroName">عـبـود</span>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-snug mt-2 text-[var(--paper)]">
+            <span data-text="heroGreeting">هلا، أنا</span> <span class="gradient-text-gold" data-text="heroName">عـبـود</span>
           </h1>
 
           <div class="font-display text-xl sm:text-2xl font-bold mt-5 min-h-[48px] flex items-center justify-center lg:justify-start flex-wrap gap-1">
-            <span class="text-[var(--ink-soft)] me-2" data-text="typingPrefix">أشتغل بـ</span>
-            <span id="typing-text" class="gradient-text"></span>
+            <span class="text-[#e6d8ce] me-2" data-text="typingPrefix">أشتغل بـ</span>
+            <span id="typing-text" class="gradient-text-gold"></span>
             <span class="caret"></span>
           </div>
 
-          <p class="font-quote mt-7 text-lg sm:text-xl text-[var(--ink-soft)] max-w-xl mx-auto lg:mx-0" data-text="heroBio">
+          <p class="font-quote mt-7 text-lg sm:text-xl text-[#e6d8ce] max-w-xl mx-auto lg:mx-0" data-text="heroBio">
             أنا عبود، مبرمج مواقع إلكترونية من العراق. أسوي ويبسايتات وتطبيقات ويب
             بأحدث التقنيات وأحلى شكل، وأهتم بأدق التفاصيل عشان تسلم شغل يخليك تفخر بيه.
           </p>
@@ -123,20 +127,21 @@
         <!-- Hero visual: Abood Personal Portrait Card (Desktop only) -->
         <div class="hidden lg:flex items-center justify-center order-2" data-reveal style="--reveal-delay: 150ms">
           <div class="w-80 sm:w-96 hero-portrait-frame">
-            <div class="aspect-[3/4] rounded-xl overflow-hidden border border-[var(--rule)]">
+            <div class="aspect-[3/4] rounded-xl overflow-hidden border-2 border-[var(--gold)] shadow-2xl">
               <img src="assets/img/abood-profile.png" alt="مطور الويب والذكاء الاصطناعي عـبـود" class="w-full h-full object-cover object-top">
             </div>
           </div>
         </div>
       </div>
 
-      <a href="#about" class="absolute bottom-7 left-1/2 -translate-x-1/2 text-[var(--ink-soft)] animate-bounce" aria-label="مرر للأسفل">
+      <a href="#about" class="absolute bottom-7 left-1/2 -translate-x-1/2 text-[#e6d8ce] hover:text-[var(--gold)] transition-colors animate-bounce" aria-label="مرر للأسفل">
         <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
       </a>
     </section>
 
     <!-- ============ Services Section ============ -->
-    <section id="services" class="py-24 relative border-t border-[var(--rule)]">
+    <section id="services" class="py-24 relative bg-cream-section border-t border-[var(--rule)]">
+      <svg class="section-watermark watermark-top-right" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><mask id="wm-eye-srv"><circle cx="250" cy="182" r="84" fill="#fff"/><circle cx="250" cy="182" r="32" fill="#000"/><rect x="250" y="150" width="120" height="90" fill="#000"/></mask><g transform="translate(256 256) scale(0.92) translate(-301 -284)"><circle cx="250" cy="182" r="84" mask="url(#wm-eye-srv)"/><path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/></g></svg>
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="text-center mb-14" data-reveal>
           <span class="text-sm font-bold text-[var(--wine)] tracking-widest">خدماتي</span>
@@ -225,12 +230,13 @@
     </section>
 
     <!-- ============ Projects ============ -->
-    <section id="projects" class="py-24 relative">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="projects" class="py-24 relative bg-wine-section">
+      <svg class="section-watermark watermark-top-right" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><mask id="wm-eye-prj"><circle cx="250" cy="182" r="84" fill="#fff"/><circle cx="250" cy="182" r="32" fill="#000"/><rect x="250" y="150" width="120" height="90" fill="#000"/></mask><g transform="translate(256 256) scale(0.92) translate(-301 -284)"><circle cx="250" cy="182" r="84" mask="url(#wm-eye-prj)"/><path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/></g></svg>
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
         <div class="text-center mb-12" data-reveal>
-          <span class="text-sm font-bold text-[var(--wine)] tracking-widest" data-text="projectsLabel">شغلي</span>
-          <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3" data-text="projectsTitle">مشاريعي</h2>
-          <p class="font-quote text-lg text-[var(--ink-soft)] mt-5 max-w-xl mx-auto" data-text="projectsSubtitle">هاي عيّنة من شغلي — ويبسايتات وأدوات ذكاء اصطناعي سويتها بشغف. انكب على أي صورة عشان تشوفها أكبر.</p>
+          <span class="text-sm font-bold text-[var(--gold)] tracking-widest section-label" data-text="projectsLabel">شغلي</span>
+          <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3 text-[var(--paper)]" data-text="projectsTitle">مشاريعي</h2>
+          <p class="font-quote text-lg text-[#e6d8ce] mt-5 max-w-xl mx-auto" data-text="projectsSubtitle">هاي عيّنة من شغلي — ويبسايتات وأدوات ذكاء اصطناعي سويتها بشغف. انكب على أي صورة عشان تشوفها أكبر.</p>
         </div>
 
         <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -238,8 +244,9 @@
     </section>
 
     <!-- ============ About ============ -->
-    <section id="about" class="py-24 relative">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="about" class="py-24 relative bg-cream-section">
+      <svg class="section-watermark watermark-bottom-left" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><mask id="wm-eye-abt"><circle cx="250" cy="182" r="84" fill="#fff"/><circle cx="250" cy="182" r="32" fill="#000"/><rect x="250" y="150" width="120" height="90" fill="#000"/></mask><g transform="translate(256 256) scale(0.92) translate(-301 -284)"><circle cx="250" cy="182" r="84" mask="url(#wm-eye-abt)"/><path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/></g></svg>
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
         <div class="text-center mb-12" data-reveal>
           <span class="text-sm font-bold text-[var(--wine)] tracking-widest" data-text="aboutLabel">عني</span>
           <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3" data-text="aboutTitle">شنو قصتي؟</h2>
@@ -324,24 +331,25 @@
     </section>
 
     <!-- ============ Contact ============ -->
-    <section id="contact" class="py-24 relative">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="contact" class="py-24 relative bg-wine-section">
+      <svg class="section-watermark watermark-top-right" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><mask id="wm-eye-cnt"><circle cx="250" cy="182" r="84" fill="#fff"/><circle cx="250" cy="182" r="32" fill="#000"/><rect x="250" y="150" width="120" height="90" fill="#000"/></mask><g transform="translate(256 256) scale(0.92) translate(-301 -284)"><circle cx="250" cy="182" r="84" mask="url(#wm-eye-cnt)"/><path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/></g></svg>
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
         <div class="text-center mb-12" data-reveal>
-          <span class="text-sm font-bold text-[var(--wine)] tracking-widest" data-text="contactLabel">تواصل</span>
-          <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3" data-text="contactTitle">عندك فكرة مشروع تريد تحولها لواقع ذكي؟</h2>
-          <p class="font-quote text-lg text-[var(--ink-soft)] mt-5 max-w-xl mx-auto" data-text="contactSubtitle">تواصل وياي هسه</p>
+          <span class="text-sm font-bold text-[var(--gold)] tracking-widest section-label" data-text="contactLabel">تواصل</span>
+          <h2 class="section-title font-display text-3xl sm:text-4xl font-extrabold mt-3 text-[var(--paper)]" data-text="contactTitle">عندك فكرة مشروع تريد تحولها لواقع ذكي؟</h2>
+          <p class="font-quote text-lg text-[#e6d8ce] mt-5 max-w-xl mx-auto" data-text="contactSubtitle">تواصل وياي هسه</p>
         </div>
 
         <div class="grid lg:grid-cols-5 gap-8 items-stretch">
           <div class="lg:col-span-2 glass rounded-2xl p-7 sm:p-9 flex flex-col gap-6" data-reveal>
-            <h3 class="font-display text-xl font-extrabold" data-text="contactChannelsTitle">طرق التواصل</h3>
+            <h3 class="font-display text-xl font-extrabold text-[var(--paper)]" data-text="contactChannelsTitle">طرق التواصل</h3>
             <a href="mailto:aboody.alfaloje20@gmail.com" data-mailto class="flex items-center gap-4 group">
-              <span class="icon-btn !w-12 !h-12 group-hover:text-[var(--wine)]">
+              <span class="icon-btn !w-12 !h-12 group-hover:text-[var(--gold)]">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               </span>
               <div>
-                <p class="text-sm text-[var(--ink-soft)] font-semibold">البريد الإلكتروني</p>
-                <p class="font-bold font-mono" dir="ltr" data-text="contactEmail">aboody.alfaloje20@gmail.com</p>
+                <p class="text-sm text-[#e6d8ce] font-semibold">البريد الإلكتروني</p>
+                <p class="font-bold font-mono text-[var(--paper)]" dir="ltr" data-text="contactEmail">aboody.alfaloje20@gmail.com</p>
               </div>
             </a>
             <div class="flex items-center gap-4">
@@ -349,13 +357,13 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
               </span>
               <div>
-                <p class="text-sm text-[var(--ink-soft)] font-semibold">التوفر</p>
-                <p class="font-bold" data-text="contactAvailability">متاح للشغل عن بُعد — من أي مكان</p>
+                <p class="text-sm text-[#e6d8ce] font-semibold">التوفر</p>
+                <p class="font-bold text-[var(--paper)]" data-text="contactAvailability">متاح للشغل عن بُعد — من أي مكان</p>
               </div>
             </div>
 
-            <div class="mt-auto pt-4 border-t border-[var(--rule)]">
-              <p class="font-display font-bold mb-4" data-text="contactFollowTitle">راسلني على</p>
+            <div class="mt-auto pt-4 border-t border-[rgba(247,243,236,0.15)]">
+              <p class="font-display font-bold mb-4 text-[var(--paper)]" data-text="contactFollowTitle">راسلني على</p>
               <div class="flex flex-wrap gap-3">
                 <a class="social-link" href="https://www.instagram.com/ihkkt" target="_blank" rel="noopener noreferrer" aria-label="انستغرام">
                   <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -376,16 +384,16 @@
           <form id="contact-form" class="lg:col-span-3 glass rounded-2xl p-7 sm:p-9 flex flex-col gap-5" data-reveal style="--reveal-delay: 120ms" novalidate>
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
-                <label for="contact-name" class="block text-sm font-bold mb-2" data-text="formNameLabel">اسمك</label>
+                <label for="contact-name" class="block text-sm font-bold mb-2 text-[var(--paper)]" data-text="formNameLabel">اسمك</label>
                 <input id="contact-name" type="text" class="form-input" placeholder="اكتب اسمك" data-text-ph="formNamePh" autocomplete="name">
               </div>
               <div>
-                <label for="contact-email" class="block text-sm font-bold mb-2" data-text="formEmailLabel">بريدك الإلكتروني</label>
+                <label for="contact-email" class="block text-sm font-bold mb-2 text-[var(--paper)]" data-text="formEmailLabel">بريدك الإلكتروني</label>
                 <input id="contact-email" type="email" dir="ltr" class="form-input text-left" placeholder="you@example.com" data-text-ph="formEmailPh" autocomplete="email">
               </div>
             </div>
             <div>
-              <label for="contact-message" class="block text-sm font-bold mb-2" data-text="formMessageLabel">رسالتك</label>
+              <label for="contact-message" class="block text-sm font-bold mb-2 text-[var(--paper)]" data-text="formMessageLabel">رسالتك</label>
               <textarea id="contact-message" rows="6" class="form-textarea resize-none" placeholder="اكتب رسالتك هنا..." data-text-ph="formMessagePh"></textarea>
             </div>
             <button type="submit" class="btn-primary self-start">
@@ -399,10 +407,10 @@
   </main>
 
   <!-- ============ Footer ============ -->
-  <footer class="border-t border-[var(--rule)] py-10">
+  <footer class="bg-wine-dark-footer border-t border-[rgba(247,243,236,0.12)] py-10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <a href="#home" class="brand-name font-display text-lg" aria-label="عـبـود — الصفحة الرئيسية">عبود</a>
-      <p class="text-sm text-[var(--ink-soft)] text-center">© <span id="year"></span> <span data-text="footerOwner">عـبـود</span> — <span data-text="footerText">كل الحقوق محفوظة · مصنوع بحب وكود</span></p>
+      <a href="#home" class="brand-name font-display text-lg !text-[var(--paper)]" aria-label="عـبـود — الصفحة الرئيسية">عبود</a>
+      <p class="text-sm text-[#e6d8ce] text-center">© <span id="year"></span> <span data-text="footerOwner">عـبـود</span> — <span data-text="footerText">كل الحقوق محفوظة · مصنوع بحب وكود</span></p>
       <div class="flex items-center gap-3">
         <a class="icon-btn !w-10 !h-10" href="https://www.instagram.com/ihkkt" target="_blank" rel="noopener noreferrer" aria-label="انستغرام">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>

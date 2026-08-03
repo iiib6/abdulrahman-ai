@@ -379,6 +379,12 @@ async function loadTexts() {
   }
 }
 
+function autoHeight(el) {
+  if (!el) return;
+  el.style.height = "auto";
+  el.style.height = Math.max(70, el.scrollHeight + 6) + "px";
+}
+
 function buildTextsForm() {
   textsForm.innerHTML = "";
   SECTIONS.forEach((section) => {
@@ -402,9 +408,11 @@ function buildTextsForm() {
       let input;
       if (["multiline", "stats", "skills"].includes(field.type)) {
         input = document.createElement("textarea");
-        input.rows = field.type === "multiline" ? 4 : 6;
-        input.className = "form-textarea resize-none";
+        input.rows = field.type === "multiline" ? 3 : 5;
+        input.className = "form-textarea";
         input.value = arrayToText(siteContent[field.key], field.type);
+        input.addEventListener("input", () => autoHeight(input));
+        setTimeout(() => autoHeight(input), 60);
       } else {
         input = document.createElement("input");
         input.type = "text";

@@ -2,6 +2,38 @@
    عبود | Portfolio — Admin Panel Styles
    ============================================================ */
 
+/* إصلاح التمرير والسكرول الشامل للوحة التحكم */
+html, body {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh;
+}
+
+#dashboard {
+  min-height: 100vh;
+  overflow: visible !important;
+  padding-bottom: 5rem;
+}
+
+/* شريط التحكم العلوي المتناسق مع الهوية العنابية */
+#admin-header {
+  background: rgba(45, 9, 20, 0.94) !important;
+  border-bottom: 1px solid rgba(229, 184, 105, 0.25) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fffdf9 !important;
+}
+
+#admin-header .brand-name {
+  color: var(--gold) !important;
+  font-weight: 800;
+}
+
+#admin-header span {
+  color: #fffdf9 !important;
+}
+
 .drop-zone {
   display: flex;
   flex-direction: column;
@@ -9,16 +41,16 @@
   justify-content: center;
   padding: 2.2rem 1.5rem;
   border-radius: 1rem;
-  border: 2px dashed var(--rule);
-  background: var(--paper);
+  border: 2px dashed rgba(229, 184, 105, 0.35);
+  background: rgba(255, 255, 255, 0.05);
   cursor: pointer;
   transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
 .drop-zone:hover,
 .drop-zone.dragging {
-  border-color: var(--wine);
-  background: color-mix(in srgb, var(--wine) 6%, var(--paper));
+  border-color: var(--gold);
+  background: rgba(229, 184, 105, 0.1);
   transform: scale(1.01);
 }
 
@@ -31,36 +63,37 @@
 
 /* أزرار التبويبات */
 .tab-btn {
-  padding: 0.55rem 1.4rem;
+  padding: 0.6rem 1.5rem;
   border-radius: 0.9rem;
   font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  border: 1.5px solid var(--rule);
-  background: transparent;
+  font-size: 0.92rem;
+  color: rgba(247, 243, 236, 0.85);
+  border: 1.5px solid rgba(247, 243, 236, 0.25);
+  background: rgba(255, 255, 255, 0.05);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .tab-btn:hover {
-  color: var(--ink);
-  border-color: var(--wine);
+  color: #ffffff;
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .tab-btn.active {
-  color: var(--paper);
-  background: var(--wine);
-  border-color: var(--wine);
+  color: #21040b;
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 4px 15px rgba(229, 184, 105, 0.35);
 }
 
-/* التوافق مع الخلفية العنابية الداكنة */
 .bg-wine-section .tab-btn {
-  color: rgba(247, 243, 236, 0.8);
+  color: rgba(247, 243, 236, 0.85);
   border-color: rgba(247, 243, 236, 0.25);
 }
 
 .bg-wine-section .tab-btn:hover {
-  color: var(--paper);
+  color: #ffffff;
   border-color: var(--gold);
 }
 
@@ -68,6 +101,14 @@
   color: #21040b;
   background: var(--gold);
   border-color: var(--gold);
+}
+
+/* تحسين حقول النصوص لتتمدد بحرية ومنع احتجاز السكرول داخلها */
+.form-textarea {
+  min-height: 5rem;
+  max-height: none;
+  overscroll-behavior: auto;
+  field-sizing: content;
 }
 
 /* Toast بجوار اللوحة */

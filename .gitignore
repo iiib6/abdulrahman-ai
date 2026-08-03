@@ -4,3 +4,9 @@ node_modules/
 .system_generated/
 scratch/
 .DS_Store
+
+# أدوات محلية — مو جزء من المشروع
+.claude/skills/
+.claude/settings.local.json
+skills-lock.json
+_logo-workspace.html

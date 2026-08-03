@@ -88,7 +88,7 @@ function createProjectCard(project) {
     <div class="p-5 sm:p-6 flex flex-col gap-4">
       <div>
         <h3 class="font-display text-lg font-bold">${project.title}</h3>
-        <p class="text-sm text-[var(--muted)] leading-relaxed mt-2">${project.description}</p>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed mt-2">${project.description}</p>
       </div>
       <div class="flex flex-wrap gap-2 mt-auto">${tags}</div>
     </div>
@@ -106,7 +106,7 @@ function renderProjects(list) {
 
   if (!list.length) {
     grid.innerHTML = `
-      <p class="sm:col-span-2 lg:col-span-3 text-center text-[var(--muted)] py-16">
+      <p class="sm:col-span-2 lg:col-span-3 text-center text-[var(--ink-soft)] py-16">
         ما عندي مشاريع معروضة هسه — راح ينزلن قريب!
       </p>
     `;

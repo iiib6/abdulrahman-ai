@@ -9,16 +9,16 @@
   justify-content: center;
   padding: 2.2rem 1.5rem;
   border-radius: 1rem;
-  border: 2px dashed var(--border);
-  background: var(--surface);
+  border: 2px dashed var(--rule);
+  background: var(--paper);
   cursor: pointer;
   transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
 .drop-zone:hover,
 .drop-zone.dragging {
-  border-color: var(--accent-1);
-  background: color-mix(in srgb, var(--accent-1) 6%, var(--surface));
+  border-color: var(--wine);
+  background: color-mix(in srgb, var(--wine) 6%, var(--paper));
   transform: scale(1.01);
 }
 
@@ -35,23 +35,22 @@
   border-radius: 0.9rem;
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--muted);
-  border: 1.5px solid var(--border);
+  color: var(--ink-soft);
+  border: 1.5px solid var(--rule);
   background: transparent;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .tab-btn:hover {
-  color: var(--text);
-  border-color: var(--accent-1);
+  color: var(--ink);
+  border-color: var(--wine);
 }
 
 .tab-btn.active {
-  color: #fff;
-  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-  border-color: transparent;
-  box-shadow: 0 8px 22px -8px var(--glow);
+  color: var(--paper);
+  background: var(--wine);
+  border-color: var(--wine);
 }
 
 /* Toast بجوار اللوحة */

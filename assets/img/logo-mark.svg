@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>عـبـود</title>
+  <mask id="ain-eye">
+    <circle cx="250" cy="182" r="84" fill="#fff"/>
+    <circle cx="250" cy="182" r="32" fill="#000"/>
+    <rect x="250" y="150" width="120" height="90" fill="#000"/>
+  </mask>
+  <!-- مركز الشكل الفعلي (301,284) — نزيحه لمركز الـ viewBox -->
+  <g fill="currentColor" transform="translate(256 256) scale(0.92) translate(-301 -284)">
+    <circle cx="250" cy="182" r="84" mask="url(#ain-eye)"/>
+    <path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/>
+  </g>
+</svg>

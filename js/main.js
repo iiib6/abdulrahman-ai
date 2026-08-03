@@ -2,46 +2,14 @@
    عبود | Portfolio — Theme, Typing, Navigation, Reveals, Form
    ============================================================ */
 
-/* ---------- Theme toggle (dark by default) ---------- */
-const themeToggle = document.getElementById("theme-toggle");
-const sunIcon = document.getElementById("icon-sun");
-const moonIcon = document.getElementById("icon-moon");
-
-function applyTheme(theme) {
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  sunIcon.classList.toggle("hidden", theme !== "dark");
-  moonIcon.classList.toggle("hidden", theme === "dark");
-}
-
-function initTheme() {
-  const saved = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  applyTheme(saved ? saved : prefersDark ? "dark" : "light");
-}
-
-/* ---------- Live Font Switcher ---------- */
-function setSiteFont(fontName) {
-  document.body.style.fontFamily = `"${fontName}", "Plus Jakarta Sans", sans-serif`;
-  document.querySelectorAll(".font-display").forEach((el) => {
-    el.style.fontFamily = `"${fontName}", "Plus Jakarta Sans", sans-serif`;
-  });
-  document.querySelectorAll(".font-btn").forEach((btn) => {
-    const isTarget = btn.getAttribute("onclick")?.includes(fontName);
-    btn.classList.toggle("bg-[var(--accent-1)]", isTarget);
-    btn.classList.toggle("text-white", isTarget);
-  });
-  localStorage.setItem("activeFont", fontName);
-}
-
+/* ---------- تنظيف مخلفات الإصدارات السابقة ----------
+   الموقع صار بهوية وحدة وضع واحد — ماكو مبدّل ثيم ولا مبدّل خط.
+   نمسح المحفوظ عشان ما يبقى ساكن بمتصفح أي زائر قديم.
+------------------------------------------------------ */
 function initSiteFont() {
   localStorage.removeItem("activeFont");
+  localStorage.removeItem("theme");
 }
-
-themeToggle.addEventListener("click", () => {
-  const isDark = document.documentElement.classList.contains("dark");
-  applyTheme(isDark ? "light" : "dark");
-  localStorage.setItem("theme", isDark ? "light" : "dark");
-});
 
 /* ---------- Typing effect ---------- */
 let typingText = null;
@@ -243,7 +211,7 @@ function applySiteContent(content) {
         (s) => `
       <div>
         <p class="font-display text-3xl sm:text-4xl font-extrabold gradient-text">${s.value}</p>
-        <p class="text-sm text-[var(--muted)] mt-1 font-semibold">${s.label}</p>
+        <p class="text-sm text-[var(--ink-soft)] mt-1 font-semibold">${s.label}</p>
       </div>`
       )
       .join("");
@@ -266,8 +234,8 @@ function applySiteContent(content) {
           .join("");
 
         return `
-      <div class="p-4 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] flex flex-col gap-3">
-        <h4 class="font-bold text-base text-[var(--fg)]">${s.name}</h4>
+      <div class="p-4 rounded-xl border border-[var(--rule)] bg-[color-mix(in_srgb,var(--paper)_60%,transparent)] flex flex-col gap-3">
+        <h4 class="font-bold text-base text-[var(--ink)]">${s.name}</h4>
         <div class="flex flex-wrap gap-2">${tagsList}</div>
       </div>`;
       })
@@ -280,7 +248,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- Init ---------- */
 document.addEventListener("DOMContentLoaded", async () => {
-  initTheme();
   initSiteFont();
   onScroll();
   observeReveals();

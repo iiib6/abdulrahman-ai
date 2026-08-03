@@ -111,7 +111,7 @@ function renderList(list) {
 
   if (!list.length) {
     projectsList.innerHTML = `
-      <p class="text-center text-[var(--muted)] py-14 glass rounded-2xl">
+      <p class="text-center text-[var(--ink-soft)] py-14 glass rounded-2xl">
         ما عندك أي مشروع — انكب على "مشروع جديد" وبلش!
       </p>
     `;
@@ -123,13 +123,13 @@ function renderList(list) {
     row.className = "glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center";
 
     row.innerHTML = `
-      <img src="${project.image}" alt="${project.title}" class="w-full sm:w-40 h-28 object-cover rounded-xl border border-[var(--border)]" loading="lazy">
+      <img src="${project.image}" alt="${project.title}" class="w-full sm:w-40 h-28 object-cover rounded-xl border border-[var(--rule)]" loading="lazy">
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-[var(--muted)]">#${index + 1}</span>
+          <span class="text-xs font-bold text-[var(--ink-soft)]">#${index + 1}</span>
           <h3 class="font-display font-extrabold truncate">${project.title}</h3>
         </div>
-        <p class="text-sm text-[var(--muted)] leading-relaxed mt-1 line-clamp-2">${project.description}</p>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed mt-1 line-clamp-2">${project.description}</p>
         <div class="flex flex-wrap gap-1.5 mt-2">
           ${(project.tags || []).map((t) => `<span class="tech-tag">${t}</span>`).join("")}
         </div>
@@ -384,7 +384,7 @@ function buildTextsForm() {
   SECTIONS.forEach((section) => {
     const fieldset = document.createElement("fieldset");
     const title = document.createElement("h3");
-    title.className = "font-display font-extrabold text-base mb-5 pb-3 border-b border-[var(--border)]";
+    title.className = "font-display font-extrabold text-base mb-5 pb-3 border-b border-[var(--rule)]";
     title.textContent = section.title;
     fieldset.appendChild(title);
 

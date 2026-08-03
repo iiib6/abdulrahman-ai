@@ -243,6 +243,80 @@ function applySiteContent(content) {
   }
 }
 
+/* ---------- Subtle 3D Card Tilt & Magnetic Effect ---------- */
+function initTiltEffect() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  
+  const targets = document.querySelectorAll(".project-card, .hero-portrait-frame, .glass.rounded-2xl");
+  targets.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      const rotX = (-y / (rect.height / 2)) * 5;
+      const rotY = (x / (rect.width / 2)) * 5;
+      card.style.transform = `perspective(800px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  /* Mouse Parallax for Background Watermarks */
+  const watermarks = document.querySelectorAll(".section-watermark");
+  window.addEventListener("mousemove", (e) => {
+    const moveX = (e.clientX - window.innerWidth / 2) * 0.035;
+    const moveY = (e.clientY - window.innerHeight / 2) * 0.035;
+    watermarks.forEach((wm) => {
+      wm.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+    });
+  });
+}
+
+/* ---------- Advanced Motion Functions ---------- */
+
+/* 1. Magnetic Pull Buttons */
+function initMagneticButtons() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  
+  const buttons = document.querySelectorAll(".btn-primary, .btn-ghost, .social-link, .brand-mark");
+  buttons.forEach((btn) => {
+    btn.classList.add("magnetic-item");
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate3d(${x * 0.28}px, ${y * 0.28}px, 0)`;
+    });
+
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
+
+/* 2. Staggered Text Reveal */
+function initStaggeredText() {
+  document.querySelectorAll(".section-title, .font-quote").forEach((el) => {
+    if (el.children.length > 0) return; // avoid breaking links/tags inside
+    el.setAttribute("data-stagger-words", "");
+    const words = el.textContent.split(/\s+/).filter(Boolean);
+    el.innerHTML = words.map((w, i) => `<span style="--word-index: ${i}">${w}</span>`).join(" ");
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll("[data-stagger-words]").forEach((el) => observer.observe(el));
+}
+
 /* ---------- Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -254,5 +328,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const [content, list] = await Promise.all([loadSite(), loadProjects()]);
   applySiteContent(content);
   renderProjects(list);
+  initTiltEffect();
+  initMagneticButtons();
+  initStaggeredText();
   typeLoop();
 });

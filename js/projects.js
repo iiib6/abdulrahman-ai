@@ -116,4 +116,5 @@ function renderProjects(list) {
   list.forEach((project) => grid.appendChild(createProjectCard(project)));
   observeReveals();
   bindLightboxTriggers();
+  if (typeof initTiltEffect === "function") initTiltEffect();
 }

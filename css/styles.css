@@ -266,57 +266,77 @@ body {
   pointer-events: none;
   z-index: 0;
   user-select: none;
-  opacity: 0.07;
   transition: transform 0.8s ease;
+  will-change: transform;
 }
 
 .bg-wine-section .section-watermark {
   color: var(--paper);
-  opacity: 0.08;
+  opacity: 0.16;
+  filter: drop-shadow(0 0 12px rgba(229, 184, 105, 0.15));
 }
 
 .bg-cream-section .section-watermark {
   color: var(--wine);
-  opacity: 0.06;
+  opacity: 0.13;
+  filter: drop-shadow(0 0 12px rgba(122, 26, 51, 0.1));
 }
 
 .watermark-top-right {
-  top: -4rem;
-  inset-inline-end: -4rem;
+  top: -3rem;
+  inset-inline-end: -3rem;
   width: 28rem;
   height: 28rem;
-  transform: rotate(15deg);
+  animation: floatWatermarkTop 8s ease-in-out infinite alternate;
 }
 
 .watermark-bottom-left {
-  bottom: -5rem;
-  inset-inline-start: -5rem;
+  bottom: -4rem;
+  inset-inline-start: -4rem;
   width: 32rem;
   height: 32rem;
-  transform: rotate(-20deg);
+  animation: floatWatermarkBottom 10s ease-in-out infinite alternate;
 }
 
 .watermark-center {
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%) rotate(5deg);
   width: 40rem;
   height: 40rem;
+  animation: floatWatermarkCenter 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatWatermarkTop {
+  0% { transform: translateY(0) rotate(10deg) scale(1); }
+  50% { transform: translateY(-25px) rotate(20deg) scale(1.05); }
+  100% { transform: translateY(-45px) rotate(28deg) scale(1.1); }
+}
+
+@keyframes floatWatermarkBottom {
+  0% { transform: translateY(0) rotate(-22deg) scale(1); }
+  50% { transform: translateY(25px) rotate(-14deg) scale(1.04); }
+  100% { transform: translateY(45px) rotate(-6deg) scale(1.08); }
+}
+
+@keyframes floatWatermarkCenter {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.96); }
+  50% { transform: translate(-50%, -54%) rotate(8deg) scale(1.04); }
+  100% { transform: translate(-50%, -58%) rotate(16deg) scale(1.09); }
 }
 
 /* ---------- Reveal on scroll ---------- */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0s);
   will-change: opacity, transform;
 }
 
 [data-reveal].visible {
   opacity: 1;
-  transform: none;
+  transform: translateY(0) scale(1);
 }
 
 /* ---------- Surfaces ---------- */
@@ -476,12 +496,20 @@ a.brand-name {
   background: var(--wine);
   border: 1px solid var(--wine);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+  will-change: transform;
 }
 
 .btn-primary:hover {
   background: var(--wine-deep);
   border-color: var(--wine-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -6px var(--wine-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.96);
+  transition-duration: 0.1s;
 }
 
 .btn-ghost {
@@ -496,12 +524,20 @@ a.brand-name {
   border: 1px solid var(--rule);
   background: transparent;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease;
+  will-change: transform;
 }
 
 .btn-ghost:hover {
   border-color: var(--ink);
   background: var(--cream-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px -8px rgba(42, 29, 33, 0.15);
+}
+
+.btn-ghost:active {
+  transform: translateY(0) scale(0.96);
+  transition-duration: 0.1s;
 }
 
 .icon-btn {
@@ -515,17 +551,28 @@ a.brand-name {
   color: var(--ink-soft);
   background: transparent;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
 }
 
 .icon-btn:hover {
   color: var(--ink);
   border-color: var(--ink);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.icon-btn:active {
+  transform: translateY(0) scale(0.92);
 }
 
 /* ---------- Hero ---------- */
 .hero-portrait-frame {
   position: relative;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-portrait-frame:hover {
+  transform: translateY(-4px) scale(1.01);
 }
 
 /* ---------- Typing caret ---------- */
@@ -553,6 +600,11 @@ a.brand-name {
   margin-inline: auto;
   margin-top: 0.9rem;
   background: var(--wine);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-title:hover::after {
+  width: 4rem;
 }
 
 /* ---------- Project cards ---------- */
@@ -561,12 +613,18 @@ a.brand-name {
   border: 1px solid var(--rule);
   border-radius: 0.9rem;
   overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .project-card:hover {
+  transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--ink) 30%, transparent);
-  box-shadow: var(--shadow);
+  box-shadow: 0 20px 40px -15px rgba(42, 29, 33, 0.25);
+}
+
+.project-card:active {
+  transform: translateY(-2px) scale(0.99);
 }
 
 .bg-wine-section .project-card {
@@ -579,8 +637,9 @@ a.brand-name {
 }
 
 .bg-wine-section .project-card:hover {
-  border-color: rgba(229, 184, 105, 0.5);
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6);
+  transform: translateY(-6px);
+  border-color: rgba(229, 184, 105, 0.6);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.7), 0 0 20px rgba(229, 184, 105, 0.15);
 }
 
 .bg-wine-section .project-card .cover {
@@ -608,11 +667,11 @@ a.brand-name {
   height: 100%;
   object-fit: contain;
   object-position: center;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover .cover img {
-  transform: scale(1.03);
+  transform: scale(1.06);
 }
 
 .cover-overlay {
@@ -622,17 +681,21 @@ a.brand-name {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: rgba(20, 16, 13, 0.6);
+  background: rgba(20, 16, 13, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   color: #fff;
   font-weight: 700;
   font-size: 0.9rem;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.96);
 }
 
 .project-card:hover .cover-overlay,
 .cover-overlay:focus-within {
   opacity: 1;
+  transform: scale(1);
 }
 
 .card-badge {
@@ -1124,4 +1187,28 @@ a.brand-name {
   .social-link:active {
     color: var(--wine);
   }
+}
+
+/* ============================================================
+   Advanced Motion & Animation Additions
+   ============================================================ */
+
+/* Magnetic Pull Effect */
+.magnetic-item {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* Staggered Text Words Reveal */
+[data-stagger-words] span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px) rotate(2deg);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--word-index, 0) * 45ms);
+}
+
+[data-stagger-words].visible span {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
 }

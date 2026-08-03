@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 512px;
+      height: 512px;
+      background: #350714;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    svg {
+      width: 320px;
+      height: 320px;
+      color: #e5b869;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 512 512" fill="currentColor">
+    <mask id="bm">
+      <circle cx="250" cy="182" r="84" fill="#fff"/>
+      <circle cx="250" cy="182" r="32" fill="#000"/>
+      <rect x="250" y="150" width="120" height="90" fill="#000"/>
+    </mask>
+    <g transform="translate(256 256) scale(0.92) translate(-301 -284)">
+      <circle cx="250" cy="182" r="84" mask="url(#bm)"/>
+      <path d="M268 258C300 300 300 356 262 388 316 420 392 414 452 380L452 442C366 480 258 470 196 414 150 372 158 300 206 262Z"/>
+    </g>
+  </svg>
+</body>
+</html>

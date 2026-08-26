@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>متجر عبد الرحمن زياد للتكنولوجيا | Abdulrahman Ziyad Store</title>
+  <meta name="description" content="متجر عبد الرحمن زياد - متجرك المفضل لأحدث الهواتف، الحواسب، السماعات والإلكترونيات بأفضل الأسعار وضمان حقيقي." />
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/store.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span class="badge-sale">تخفيضات الكبرى</span>
+    <span>🚀 شحن مجاني لجميع الطلبات التي تتجاوز $500 + ضمان لمدة سنة كاملة!</span>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <!-- Logo -->
+      <a href="store.html" class="logo">
+        <div class="logo-icon">
+          <i class="bi bi-cpu-fill"></i>
+        </div>
+        <span>عبد الرحمن <strong style="color:var(--primary);">زياد</strong></span>
+      </a>
+
+      <!-- Search Input -->
+      <div class="nav-search">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن هاتف، لابتوب، سماعة، أو ماركة..." />
+        <button class="search-btn" aria-label="بحث"><i class="bi bi-search"></i></button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="nav-btn" id="themeToggleBtn" title="تغيير المظهر">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+
+        <!-- Wishlist -->
+        <button class="nav-btn" id="wishlistBtn" title="المفضلة">
+          <i class="bi bi-heart"></i>
+          <span class="counter-badge" id="wishlistCountBadge">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button class="nav-btn" id="cartBtn" title="سلة التسوق">
+          <i class="bi bi-cart3"></i>
+          <span class="counter-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-section container">
+    <div class="hero-card">
+      <div class="hero-content">
+        <span class="hero-tag"><i class="bi bi-fire"></i> الجيل الجديد من التقنية 2026</span>
+        <h1 class="hero-title">عالم الأجهزة الذكية بين يديك</h1>
+        <p class="hero-desc">اكتشف أحدث الهواتف المحمولة، أجهزة اللابتوب الاحترافية، والملحقات التكنولوجية الأصلية مع أفضل عروض الخصم الحصرية.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="#productsSection" class="btn-primary">
+            <i class="bi bi-bag-check-fill"></i> تسوق الآن
+          </a>
+          <a href="#featuresBar" class="btn-secondary">
+            <i class="bi bi-shield-check"></i> مميزات الضمان
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Bar -->
+  <section class="container" id="featuresBar">
+    <div class="features-bar">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="bi bi-truck"></i></div>
+        <div class="feature-info">
+          <h4>توصيل سريع وآمن</h4>
+          <p>توصيل لباب المنزل خلال 24-48 ساعة</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="bi bi-patch-check"></i></div>
+        <div class="feature-info">
+          <h4>منتجات أصلية 100%</h4>
+          <p>ضمان حقيقي معتمد من الوكلاء</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="bi bi-credit-card-2-front"></i></div>
+        <div class="feature-info">
+          <h4>طرق دفع متعددة</h4>
+          <p>الدفع عند الاستلام، المحافظ الإلكترونية، والبطاقات</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="bi bi-headset"></i></div>
+        <div class="feature-info">
+          <h4>دعم فني 24/7</h4>
+          <p>فريق متخصص للإجابة على استفساراتكم</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Store Section -->
+  <main class="container store-section" id="productsSection">
+    <!-- Filter & Sort Bar -->
+    <div class="section-header">
+      <h2 class="section-title"><i class="bi bi-grid-fill"></i> أحدث المنتجات</h2>
+      <select class="sort-select" id="sortSelect">
+        <option value="default">الترتيب الافتراضي</option>
+        <option value="price-low">السعر: من الأقل للأعلى</option>
+        <option value="price-high">السعر: من الأعلى للأقل</option>
+        <option value="rating">الأعلى تقييماً</option>
+      </select>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="filter-bar">
+      <div class="categories-pills">
+        <button class="category-pill active" data-category="all"><i class="bi bi-grid-3x3-gap"></i> الكل</button>
+        <button class="category-pill" data-category="phones"><i class="bi bi-phone"></i> الهواتف الذكية</button>
+        <button class="category-pill" data-category="laptops"><i class="bi bi-laptop"></i> الحواسب المحمولة</button>
+        <button class="category-pill" data-category="audio"><i class="bi bi-headphones"></i> الصوتيات والسماعات</button>
+        <button class="category-pill" data-category="watches"><i class="bi bi-smartwatch"></i> الساعات الذكية</button>
+        <button class="category-pill" data-category="gaming"><i class="bi bi-controller"></i> ألعاب وجيمينج</button>
+        <button class="category-pill" data-category="accessories"><i class="bi bi-plug"></i> إكسسوارات وشواحن</button>
+      </div>
+    </div>
+
+    <!-- Products Grid Container -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Generated via store.js -->
+    </div>
+  </main>
+
+  <!-- Overlay for drawers and modals -->
+  <div class="overlay" id="cartOverlay"></div>
+
+  <!-- Shopping Cart Slide Drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title"><i class="bi bi-bag-handle-fill" style="color:var(--primary);"></i> سلة التسوق</h3>
+      <button class="close-btn" id="closeCartBtn"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Items generated dynamically -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>المجموع الفرعي:</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+      <div class="summary-row">
+        <span>الشحن والتوصيل:</span>
+        <span style="color:var(--success); font-size:0.85rem;">يُحسب عند الطلب (مجاني فوق $500)</span>
+      </div>
+      <div class="summary-row total">
+        <span>الإجمالي النهائي:</span>
+        <strong id="cartTotal" style="color:var(--primary);">$0</strong>
+      </div>
+
+      <button class="btn-checkout" id="checkoutBtn">
+        <i class="bi bi-credit-card-fill"></i> متابعة إتمام الطلب
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickViewModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+      <h3 style="font-size:1.1rem; font-weight:700;"><i class="bi bi-eye"></i> تفاصيل المنتج</h3>
+      <button class="close-btn" id="closeQuickViewBtn"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div id="qvModalContent">
+      <!-- Quick view injected via JS -->
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+      <h3 style="font-size:1.2rem; font-weight:800;"><i class="bi bi-truck"></i> معلومات التوصيل والدفع</h3>
+      <button class="close-btn" id="closeCheckoutBtn"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <form id="checkoutForm">
+      <div class="form-group">
+        <label class="form-label">الاسم الكامل *</label>
+        <input type="text" id="custName" class="form-control" placeholder="أدخل اسمك الكامل" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف للتواصل *</label>
+        <input type="tel" id="custPhone" class="form-control" placeholder="07xxxxxxxx" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">العنوان والتفاصيل *</label>
+        <input type="text" id="custAddress" class="form-control" placeholder="المدينة، المحافظة، الشارع، أقرب نقطة دالة" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">اختر طريقة الدفع المناسبة:</label>
+        <div class="payment-options">
+          <div class="payment-option active" data-method="cash">
+            <i class="bi bi-cash-stack"></i>
+            <span>دفع عند الاستلام</span>
+          </div>
+          <div class="payment-option" data-method="card">
+            <i class="bi bi-credit-card-2-front"></i>
+            <span>بطاقة ائتمان</span>
+          </div>
+          <div class="payment-option" data-method="wallet">
+            <i class="bi bi-qr-code-scan"></i>
+            <span>محفظة إلكترونية</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-checkout" style="margin-top:1rem;">
+        <i class="bi bi-check-circle-fill"></i> تأكيد وإرسال الطلب
+      </button>
+    </form>
+  </div>
+
+  <!-- Receipt Confirmation Modal -->
+  <div class="modal" id="receiptModal">
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="close-btn" id="closeReceiptBtn"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div id="receiptContent">
+      <!-- Generated dynamically after order submission -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="store.html" class="logo" style="margin-bottom:0.8rem; display:inline-flex;">
+            <div class="logo-icon"><i class="bi bi-cpu-fill"></i></div>
+            <span>عبد الرحمن <strong style="color:var(--primary);">زياد</strong></span>
+          </a>
+          <p>منصتك الأولى لأحدث التكنولوجيا، الهواتف الذكية والأجهزة المحمولة بأفضل الأسعار وضمان موثوق.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">أقسام المتجر</h4>
+          <ul class="footer-links">
+            <li><a href="#productsSection">الهواتف الذكية</a></li>
+            <li><a href="#productsSection">أجهزة اللابتوب</a></li>
+            <li><a href="#productsSection">السماعات والصوتيات</a></li>
+            <li><a href="#productsSection">الساعات الذكية</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">خدمة العملاء</h4>
+          <ul class="footer-links">
+            <li><a href="#">سياسة الضمان والاسترجاع</a></li>
+            <li><a href="#">أسئلة شائعة</a></li>
+            <li><a href="#">متابعة حالة الطلب</a></li>
+            <li><a href="#">تواصل مع الدعم الفني</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">طرق الدفع المتاحة</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">نوفر لك خيارات دفع آمنة وسهلة تناسب الجميع.</p>
+          <div style="display:flex; gap:0.8rem; font-size:1.6rem; color:var(--text-muted);">
+            <i class="bi bi-cash-stack" title="دفع عند الاستلام"></i>
+            <i class="bi bi-credit-card" title="فيزا / ماستركارد"></i>
+            <i class="bi bi-phone-vibrate" title="زين كاش / كي كارد"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>جميع الحقوق محفوظة &copy; 2026 متجر عبد الرحمن زياد | Abdulrahman Ziyad Store</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+</body>
+</html>

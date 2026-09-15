@@ -337,6 +337,10 @@ app.get("/api/auth/verify", requireAuth, (req, res) => {
   res.json({ ok: true });
 });
 
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok", time: Date.now() });
+});
+
 app.post("/api/projects", requireAuth, upload.single("image"), async (req, res) => {
   try {
     const title = String(req.body.title || "").trim();

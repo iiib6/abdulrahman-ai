@@ -306,6 +306,14 @@ body {
   animation: floatWatermarkCenter 12s ease-in-out infinite alternate;
 }
 
+/* إيقاف الحسابات المستمرة للـ SVG بالموبايل لتوفير المعالج وسلاسة السكرول 60fps */
+@media (max-width: 768px) {
+  .section-watermark {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}
+
 @keyframes floatWatermarkTop {
   0% { transform: translateY(0) rotate(10deg) scale(1); }
   50% { transform: translateY(-25px) rotate(20deg) scale(1.05); }
@@ -629,7 +637,10 @@ a.brand-name {
 .hero-cutout-mobile .hero-cutout-glow {
   width: 220px;
   height: 220px;
-  filter: blur(22px);
+  filter: blur(20px);
+  animation: none; /* إبقاء التوهج ثابتاً وفخماً لمنع تسخين المعالج بالموبايل */
+  opacity: 0.9;
+  transform: scale(1.02);
 }
 
 .hero-cutout-mobile .hero-cutout-img {
@@ -646,6 +657,14 @@ a.brand-name {
   }
   .hero-cutout-mobile .hero-cutout-img {
     max-width: 270px;
+  }
+}
+
+/* تسريع التصفح بتقنية content-visibility للأقسام البعيدة */
+@media (max-width: 768px) {
+  #services, #about, #projects, #contact {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 750px;
   }
 }
 

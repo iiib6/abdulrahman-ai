@@ -71,11 +71,18 @@ mobileMenu.querySelectorAll("a").forEach((link) =>
 /* ---------- Header scrolled state + scroll-top ---------- */
 const header = document.getElementById("header");
 const scrollTopBtn = document.getElementById("scroll-top");
+let scrollTicking = false;
 
 function onScroll() {
-  const y = window.scrollY;
-  header.classList.toggle("scrolled", y > 24);
-  scrollTopBtn.classList.toggle("show", y > 600);
+  if (!scrollTicking) {
+    window.requestAnimationFrame(() => {
+      const y = window.scrollY;
+      header.classList.toggle("scrolled", y > 24);
+      scrollTopBtn.classList.toggle("show", y > 600);
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
 }
 
 window.addEventListener("scroll", onScroll, { passive: true });

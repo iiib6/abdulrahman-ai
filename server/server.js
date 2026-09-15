@@ -5,11 +5,15 @@
    الباسورد: غيّره من المتغير ADMIN_PASSCODE أو من الافتراضي
    ============================================================ */
 
+require("dotenv").config();
+
 const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
 const express = require("express");
 const multer = require("multer");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
 
 const ROOT = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
@@ -23,60 +27,65 @@ const PASSCODE = process.env.ADMIN_PASSCODE || "aabbddaA1";
 const DEFAULT_SITE = require("./siteDefaults");
 
 const app = express();
-app.use(express.json());
+
+// إعداد ترويسات الأمان Helmet مع السماح بالخطوط والـ CDNs المطلوبة
+app.use(
+  helmet({
+    contentSecurityPolicy: false, // تجنب تعارض خطوط جوجل ومكتبات CDN
+    crossOriginEmbedderPolicy: false,
+  })
+);
+
+// تقييد محاولات تسجيل الدخول (حماية قوية ضد التخمين Brute-Force)
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 دقيقة
+  max: 5, // 5 محاولات فقط لكل IP
+  message: { error: "محاولات كثيرة خاطئة — يرجى الانتظار 15 دقيقة ثم المحاولة مجدداً" },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+// تقييد عام للطلبات لحماية السيرفر من هجمات DoS
+const generalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 300, // 300 طلب لكل 15 دقيقة للـ IP
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+app.use("/api/", generalLimiter);
+
+app.use(express.json({ limit: "1mb" }));
 app.use(express.static(ROOT));
 
 /* ---------- Data ---------- */
 
 const DEFAULT_PROJECTS = [
   {
-    id: "d1",
-    title: "لوحة التحكم الذكية",
-    description: "لوحة تحكم تحليلية لعرض الإحصائيات والمؤشرات لحظيًا مع رسوم بيانية تفاعلية ووضع ليلي كامل.",
-    tags: ["React", "Node.js", "MongoDB", "Tailwind"],
-    image: "assets/img/dashboard.svg",
+    id: "19d99678-7eff-4914-89cd-bf793d5e2b60",
+    title: "جاوبني",
+    description: "نظام متكامل مصمم لأتمتة خدمة العملاء والرد على الاستفسارات بشكل فوري وذكي. يتضمن النظام ربط الـ Webhooks وإدارة الـ Prompts المخصصة لتحديد هبيّة الذكاء الاصطناعي وطريقة رده على الزبائن، مع واجهة مستخدم حديثة ومظلمة (Dark Theme) تتيح للمستخدمين ضبط الإعدادات ومتابعة سير العمل بسهولة.",
+    tags: [
+      "Node.js",
+      "AI Integration / LLMs",
+      "Webhooks",
+      "HTML5 / CSS3",
+      "Automation Workflows"
+    ],
+    image: "assets/img/upload-1785691615341-704d2b92.jpg",
   },
   {
-    id: "d2",
-    title: "مساعد AI للكتابة",
-    description: "أداة توليد وتحسين النصوص بالذكاء الاصطناعي تدعم اللغة العربية، مع محرر فوري وتصدير متعدد الصيغ.",
-    tags: ["Python", "OpenAI API", "Next.js", "LangChain"],
-    image: "assets/img/ai-writer.svg",
-  },
-  {
-    id: "d3",
-    title: "متجر التجارة الإلكترونية",
-    description: "منصة تسوق متكاملة بواجهة عربية أنيقة، سلة مشتريات، دفع آمن، ولوحة تحكم للبائع.",
-    tags: ["Next.js", "Stripe", "Prisma", "PostgreSQL"],
-    image: "assets/img/ecommerce.svg",
-  },
-  {
-    id: "d4",
-    title: "محلل البيانات المرئي",
-    description: "منصة لتحليل البيانات السحابية وتحويلها إلى رسوم بيانية تفاعلية قابلة للمشاركة في ثوانٍ.",
-    tags: ["Python", "D3.js", "AWS", "FastAPI"],
-    image: "assets/img/data-viz.svg",
-  },
-  {
-    id: "d5",
-    title: "منصة إدارة المهام",
-    description: "تطبيق ويب لإدارة المهام والمشاريع بفريق العمل، مع إشعارات فورية ومزامنة لحظية.",
-    tags: ["Vue", "Firebase", "Tailwind"],
-    image: "assets/img/task-app.svg",
-  },
-  {
-    id: "d6",
-    title: "مكتبة مكوّنات UI",
-    description: "مكتبة مكوّنات مفتوحة المصدر بمعايير حديثة، متوافقة مع RTL وموثّقة بالكامل مع Storybook.",
-    tags: ["TypeScript", "React", "Storybook", "Vite"],
-    image: "assets/img/ui-library.svg",
-  },
-  {
-    id: "d7",
-    title: "محرر الصور أونلاين",
-    description: "محرر صور يعمل بالكامل داخل المتصفح: قص، فلاتر، نص على الصور، وتصدير عالي الجودة.",
-    tags: ["JavaScript", "Canvas API", "WebAssembly"],
-    image: "assets/img/image-editor.svg",
+    id: "f9795c2f-b775-49cc-8524-67b37a9b2d99",
+    title: "صياغة ومجوهرات الغيث",
+    description: "نظام إدارة ذكي متكامل مصمم خصيصاً لمحلات الصياغة والمجوهرات. النظام يربط الواتساب بالذكاء الاصطناعي للرد الآلي على استفسارات الزباين، ويتميز بخاصية مزامنة أسعار الذهب لحظة بلحظة لتقديم أسعار دقيقة. يحتوي على لوحة تحكم متطورة لمتابعة إحصائيات الرسائل، ومحاكي واتساب مدمج لاختبار البوت قبل الإطلاق.",
+    tags: [
+      "React",
+      "Node.js",
+      "Tailwind CSS",
+      "Gemini API",
+      "WhatsApp Cloud API",
+      "Webhooks"
+    ],
+    image: "assets/img/upload-1785698035422-11688dea.jpg",
   },
 ];
 
@@ -92,12 +101,34 @@ function loadProjects() {
   }
 }
 
-function saveProjects(projects) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.writeFileSync(DATA_FILE, JSON.stringify(projects, null, 2), "utf-8");
-}
+const db = require("./db");
 
 let projects = loadProjects();
+
+async function syncFromDb() {
+  if (db.isPgEnabled()) {
+    const isReady = await db.initDb();
+    if (isReady) {
+      const dbProjects = await db.getDbProjects();
+      if (Array.isArray(dbProjects) && dbProjects.length > 0) {
+        projects = dbProjects;
+      } else {
+        // أول مرة تتصل بالقاعدة: نرفع المشاريع الحالية لقاعدة البيانات تلقائياً
+        for (const p of projects) {
+          await db.saveDbProject(p);
+        }
+      }
+
+      const dbSite = await db.getDbSiteContent();
+      if (dbSite) {
+        siteContent = dbSite;
+      } else {
+        await db.saveDbSiteContent(siteContent);
+      }
+    }
+  }
+}
+syncFromDb();
 
 /* ---------- نصوص الموقع ---------- */
 
@@ -120,12 +151,46 @@ function saveSite(content) {
   fs.writeFileSync(SITE_FILE, JSON.stringify(content, null, 2), "utf-8");
 }
 
+function saveProjects(projectsList) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(DATA_FILE, JSON.stringify(projectsList, null, 2), "utf-8");
+}
+
+async function persistProject(project) {
+  saveProjects(projects);
+  if (db.isPgEnabled()) {
+    await db.saveDbProject(project);
+  }
+}
+
+async function persistDeleteProject(id) {
+  saveProjects(projects);
+  if (db.isPgEnabled()) {
+    await db.deleteDbProject(id);
+  }
+}
+
+async function persistSite(content) {
+  saveSite(content);
+  if (db.isPgEnabled()) {
+    await db.saveDbSiteContent(content);
+  }
+}
+
 let siteContent = loadSite();
 
 /* ---------- Auth (باسورد بسيط + توكن مؤقت) ---------- */
 
 const sessions = new Map();
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
+
+// تنظيف دوري للجلسات المنتهية كل ساعة لمنع تراكمها في الذاكرة
+setInterval(() => {
+  const now = Date.now();
+  for (const [token, expires] of sessions.entries()) {
+    if (expires < now) sessions.delete(token);
+  }
+}, 60 * 60 * 1000);
 
 function issueToken() {
   const token = crypto.randomBytes(24).toString("hex");
@@ -145,7 +210,7 @@ function requireAuth(req, res, next) {
 
 /* ---------- رفع الصور ---------- */
 
-const IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif", ".bmp"];
+const IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif"];
 
 const upload = multer({
   storage: multer.diskStorage({
@@ -157,8 +222,11 @@ const upload = multer({
   }),
   limits: { fileSize: 6 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    if (file.mimetype.startsWith("image/")) return cb(null, true);
-    cb(new Error("الملف المرفوع ما هوة صورة"));
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (IMAGE_EXTS.includes(ext) && file.mimetype.startsWith("image/")) {
+      return cb(null, true);
+    }
+    cb(new Error("الملف المرفوع يجب أن يكون صورة بصيغة صالحة (PNG, JPG, WEBP, GIF, SVG)"));
   },
 });
 
@@ -183,7 +251,7 @@ app.get("/api/site", (req, res) => {
   res.json(siteContent);
 });
 
-app.put("/api/site", requireAuth, (req, res) => {
+app.put("/api/site", requireAuth, async (req, res) => {
   try {
     const body = req.body || {};
     const merged = cloneSite(DEFAULT_SITE);
@@ -211,20 +279,20 @@ app.put("/api/site", requireAuth, (req, res) => {
     });
 
     siteContent = merged;
-    saveSite(siteContent);
+    await persistSite(siteContent);
     res.json(siteContent);
   } catch (err) {
     res.status(500).json({ error: "صار خطأ بحفظ النصوص" });
   }
 });
 
-app.post("/api/site/reset", requireAuth, (req, res) => {
+app.post("/api/site/reset", requireAuth, async (req, res) => {
   siteContent = cloneSite(DEFAULT_SITE);
-  saveSite(siteContent);
+  await persistSite(siteContent);
   res.json(siteContent);
 });
 
-app.post("/api/login", (req, res) => {
+app.post("/api/login", loginLimiter, (req, res) => {
   if (req.body && req.body.passcode === PASSCODE) {
     res.json({ token: issueToken() });
   } else {
@@ -232,7 +300,7 @@ app.post("/api/login", (req, res) => {
   }
 });
 
-app.post("/api/projects", requireAuth, upload.single("image"), (req, res) => {
+app.post("/api/projects", requireAuth, upload.single("image"), async (req, res) => {
   try {
     const title = String(req.body.title || "").trim();
     const description = String(req.body.description || "").trim();
@@ -253,14 +321,14 @@ app.post("/api/projects", requireAuth, upload.single("image"), (req, res) => {
     };
 
     projects.push(project);
-    saveProjects(projects);
+    await persistProject(project);
     res.status(201).json(project);
   } catch (err) {
     res.status(500).json({ error: "صار خطأ بالحفظ" });
   }
 });
 
-app.put("/api/projects/:id", requireAuth, upload.single("image"), (req, res) => {
+app.put("/api/projects/:id", requireAuth, upload.single("image"), async (req, res) => {
   try {
     const index = projects.findIndex((p) => p.id === req.params.id);
     if (index === -1) return res.status(404).json({ error: "المشروع ما موجود" });
@@ -282,19 +350,19 @@ app.put("/api/projects/:id", requireAuth, upload.single("image"), (req, res) => 
     }
 
     projects[index] = project;
-    saveProjects(projects);
+    await persistProject(project);
     res.json(project);
   } catch (err) {
     res.status(500).json({ error: "صار خطأ بالتحديث" });
   }
 });
 
-app.delete("/api/projects/:id", requireAuth, (req, res) => {
+app.delete("/api/projects/:id", requireAuth, async (req, res) => {
   const index = projects.findIndex((p) => p.id === req.params.id);
   if (index === -1) return res.status(404).json({ error: "المشروع ما موجود" });
 
   const [removed] = projects.splice(index, 1);
-  saveProjects(projects);
+  await persistDeleteProject(removed.id);
   deleteImageFile(removed.image);
   res.json({ ok: true });
 });
@@ -319,7 +387,7 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log("==========================================");
-  console.log("  عبود | Portfolio");
+  console.log("  عبد الرحمن | Portfolio");
   console.log("  الموقع:        http://localhost:" + PORT);
   console.log("  لوحة التحكم:   http://localhost:" + PORT + "/orthodontics.html");
   console.log("==========================================");

@@ -4,7 +4,11 @@
     "title": "جاوبني",
     "description": "نظام متكامل مصمم لأتمتة خدمة العملاء والرد على الاستفسارات بشكل فوري وذكي. يتضمن النظام ربط الـ Webhooks وإدارة الـ Prompts المخصصة لتحديد هبيّة الذكاء الاصطناعي وطريقة رده على الزبائن، مع واجهة مستخدم حديثة ومظلمة (Dark Theme) تتيح للمستخدمين ضبط الإعدادات ومتابعة سير العمل بسهولة.",
     "tags": [
-      "Node.js • AI Integration / LLMs • Webhooks • HTML5 / CSS3 • Automation Workflows"
+      "Node.js",
+      "AI Integration / LLMs",
+      "Webhooks",
+      "HTML5 / CSS3",
+      "Automation Workflows"
     ],
     "image": "assets/img/upload-1785691615341-704d2b92.jpg"
   },

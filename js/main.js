@@ -217,9 +217,19 @@ function applySiteContent(content) {
       .join("");
   }
 
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
   const toolsWrap = document.getElementById("tools-list");
   if (toolsWrap && Array.isArray(content.tools)) {
-    toolsWrap.innerHTML = content.tools.map((t) => `<span class="tech-tag">${t}</span>`).join("");
+    toolsWrap.innerHTML = content.tools.map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("");
   }
 
   const skillsWrap = document.getElementById("skills-list");
@@ -230,12 +240,12 @@ function applySiteContent(content) {
           .split(",")
           .map((item) => item.trim())
           .filter(Boolean)
-          .map((t) => `<span class="tech-tag">${t}</span>`)
+          .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
           .join("");
 
         return `
       <div class="p-4 rounded-xl border border-[var(--rule)] bg-[color-mix(in_srgb,var(--paper)_60%,transparent)] flex flex-col gap-3">
-        <h4 class="font-bold text-base text-[var(--ink)]">${s.name}</h4>
+        <h4 class="font-bold text-base text-[var(--ink)]">${escapeHtml(s.name)}</h4>
         <div class="flex flex-wrap gap-2">${tagsList}</div>
       </div>`;
       })

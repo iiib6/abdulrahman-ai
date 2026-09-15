@@ -179,10 +179,11 @@ async function persistSite(content) {
 
 let siteContent = loadSite();
 
-/* ---------- Auth (باسورد بسيط + توكن مؤقت) ---------- */
+/* ---------- Auth (توكن مشفّر وموقّع HMAC يبقى شغال حتى بعد إعادة تشغيل السيرفر) ---------- */
 
+const AUTH_SECRET = process.env.SESSION_SECRET || PASSCODE || "aboud_secret_key_2026";
 const sessions = new Map();
-const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
+const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000; // صلاحية أسبوع كامل
 
 // تنظيف دوري للجلسات المنتهية كل ساعة لمنع تراكمها في الذاكرة
 setInterval(() => {
@@ -193,16 +194,48 @@ setInterval(() => {
 }, 60 * 60 * 1000);
 
 function issueToken() {
-  const token = crypto.randomBytes(24).toString("hex");
-  sessions.set(token, Date.now() + TOKEN_TTL_MS);
+  const payload = {
+    exp: Date.now() + TOKEN_TTL_MS,
+    created: Date.now(),
+    nonce: crypto.randomBytes(8).toString("hex"),
+  };
+  const data = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const sig = crypto.createHmac("sha256", AUTH_SECRET).update(data).digest("base64url");
+  const token = `${data}.${sig}`;
+  sessions.set(token, payload.exp);
   return token;
+}
+
+function verifyAuthToken(token) {
+  if (!token || typeof token !== "string") return false;
+  // التحقق من التوكن الموقّع بـ HMAC (يعمل حتى بعد ريستارت السيرفر)
+  const parts = token.split(".");
+  if (parts.length === 2) {
+    const [data, sig] = parts;
+    try {
+      const expectedSig = crypto.createHmac("sha256", AUTH_SECRET).update(data).digest("base64url");
+      const sigBuf = Buffer.from(sig);
+      const expBuf = Buffer.from(expectedSig);
+      if (sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf)) {
+        const payload = JSON.parse(Buffer.from(data, "base64url").toString("utf-8"));
+        if (payload.exp && payload.exp >= Date.now()) {
+          return true;
+        }
+      }
+    } catch {
+      // إذا فشل فك الترميز يتم التحقق من الماب
+    }
+  }
+  // التوافق مع التوكنات المخزنة في الذاكرة
+  const expires = sessions.get(token);
+  if (expires && expires >= Date.now()) return true;
+  return false;
 }
 
 function requireAuth(req, res, next) {
   const header = req.headers.authorization || "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  const expires = sessions.get(token);
-  if (!expires || expires < Date.now()) {
+  if (!verifyAuthToken(token)) {
     return res.status(401).json({ error: "ما مأذون — سجل دخول أول شي" });
   }
   next();
@@ -298,6 +331,10 @@ app.post("/api/login", loginLimiter, (req, res) => {
   } else {
     res.status(401).json({ error: "الباسورد غلط" });
   }
+});
+
+app.get("/api/auth/verify", requireAuth, (req, res) => {
+  res.json({ ok: true });
 });
 
 app.post("/api/projects", requireAuth, upload.single("image"), async (req, res) => {

@@ -26,7 +26,7 @@ const dropZone = document.getElementById("drop-zone");
 const newProjectBtn = document.getElementById("new-project-btn");
 const cancelBtn = document.getElementById("cancel-btn");
 
-let token = sessionStorage.getItem(TOKEN_KEY) || "";
+let token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || "";
 let editingId = null;
 let selectedImageFile = null;
 let toastTimer = null;
@@ -40,10 +40,26 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
 }
 
+function handleAuthExpired(message = "انتهت الجلسة — سجل دخول من جديد") {
+  token = "";
+  localStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(TOKEN_KEY);
+  dashboard.classList.add("hidden");
+  loginScreen.classList.add("flex");
+  loginScreen.classList.remove("hidden");
+  showToast(message);
+}
+
 async function api(path, options = {}) {
   const headers = options.headers || {};
   if (token) headers.Authorization = `Bearer ${token}`;
   const response = await fetch(path, { ...options, headers });
+  
+  if (response.status === 401) {
+    handleAuthExpired("ما مأذون — سجل دخول أول شي");
+    throw new Error("ما مأذون — سجل دخول أول شي");
+  }
+
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || "صار خطأ بالسيرفر");
   return data;
@@ -64,6 +80,7 @@ loginForm.addEventListener("submit", async (event) => {
     }).then((r) => r.json());
     if (!data.token) throw new Error(data.error || "الباسورد غلط");
     token = data.token;
+    localStorage.setItem(TOKEN_KEY, token);
     sessionStorage.setItem(TOKEN_KEY, token);
     enterDashboard();
     showToast("أهلاً بيك! تم الدخول بنجاح");
@@ -79,6 +96,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 logoutBtn.addEventListener("click", () => {
   token = "";
+  localStorage.removeItem(TOKEN_KEY);
   sessionStorage.removeItem(TOKEN_KEY);
   loginScreen.classList.add("flex");
   loginScreen.classList.remove("hidden");
@@ -504,9 +522,19 @@ adminTabs.addEventListener("click", (event) => {
 
 /* ---------- Init ---------- */
 
-if (token) {
-  enterDashboard();
-} else {
-  loginScreen.classList.add("flex");
-  loginScreen.classList.remove("hidden");
+async function initAuth() {
+  if (!token) {
+    loginScreen.classList.add("flex");
+    loginScreen.classList.remove("hidden");
+    return;
+  }
+  try {
+    await api("/api/auth/verify");
+    enterDashboard();
+  } catch (err) {
+    // التوكن غير صالح أو انتهت الجلسة
+    handleAuthExpired("انتهت صلاحية الجلسة السابقة — يرجى تسجيل الدخول");
+  }
 }
+
+initAuth();

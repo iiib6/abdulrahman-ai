@@ -341,6 +341,22 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", time: Date.now() });
 });
 
+function getUploadedImageUrl(file) {
+  if (!file) return null;
+  // في بيئة الاستضافة السحابية (Render) السيرفر يحذف الملفات المحلية عند كل Build/Deploy
+  // لذلك نحفظ الصورة مباشرة داخل قاعدة البيانات PostgreSQL لتبقى للأبد ولا تضيع
+  if (db.isPgEnabled() && file.path && fs.existsSync(file.path)) {
+    try {
+      const mime = file.mimetype || "image/jpeg";
+      const base64 = fs.readFileSync(file.path).toString("base64");
+      return `data:${mime};base64,${base64}`;
+    } catch {
+      // fallback
+    }
+  }
+  return `assets/img/${file.filename}`;
+}
+
 app.post("/api/projects", requireAuth, upload.single("image"), async (req, res) => {
   try {
     const title = String(req.body.title || "").trim();
@@ -358,7 +374,7 @@ app.post("/api/projects", requireAuth, upload.single("image"), async (req, res) 
       title,
       description,
       tags: cleanTags(req.body.tags),
-      image: `assets/img/${req.file.filename}`,
+      image: getUploadedImageUrl(req.file),
     };
 
     projects.push(project);
@@ -386,8 +402,9 @@ app.put("/api/projects/:id", requireAuth, upload.single("image"), async (req, re
     project.tags = cleanTags(req.body.tags);
 
     if (req.file) {
-      project.image = `assets/img/${req.file.filename}`;
-      deleteImageFile(projects[index].image);
+      const oldImage = projects[index].image;
+      project.image = getUploadedImageUrl(req.file);
+      deleteImageFile(oldImage);
     }
 
     projects[index] = project;

@@ -575,6 +575,80 @@ a.brand-name {
   transform: translateY(-4px) scale(1.01);
 }
 
+/* ---------- Hero Cutout Portrait ---------- */
+.hero-cutout-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-cutout-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 184, 105, 0.38) 0%, rgba(122, 26, 51, 0.28) 45%, transparent 70%);
+  filter: blur(32px);
+  z-index: 0;
+  pointer-events: none;
+  animation: pulse-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+.hero-cutout-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 38px rgba(0, 0, 0, 0.75));
+  mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-cutout-img:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* Mobile free cutout styling */
+.hero-cutout-mobile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.hero-cutout-mobile .hero-cutout-glow {
+  width: 220px;
+  height: 220px;
+  filter: blur(22px);
+}
+
+.hero-cutout-mobile .hero-cutout-img {
+  max-width: 210px;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.7));
+  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-cutout-mobile .hero-cutout-glow {
+    width: 280px;
+    height: 280px;
+  }
+  .hero-cutout-mobile .hero-cutout-img {
+    max-width: 270px;
+  }
+}
+
 /* ---------- Typing caret ---------- */
 .caret {
   display: inline-block;

@@ -54,7 +54,7 @@
   </script>
 
   <!-- Custom styles -->
-  <link rel="stylesheet" href="css/styles.css?v=20260803_2">
+  <link rel="stylesheet" href="css/styles.css?v=20260803_4">
 </head>
 
 <body class="font-body antialiased">
@@ -108,9 +108,10 @@
       <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full grid lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
         <!-- Text CTA -->
         <div data-reveal class="order-2 lg:order-1 text-center lg:text-start">
-          <!-- Mobile portrait: circular avatar -->
-          <div class="flex justify-center lg:hidden mb-6" data-reveal>
-            <img src="assets/img/abood-profile.png" alt="عبد الرحمن" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover object-top border-2 border-[var(--gold)] shadow-xl">
+          <!-- Mobile portrait: free cutout with ambient glow -->
+          <div class="flex justify-center lg:hidden hero-cutout-mobile" data-reveal>
+            <div class="hero-cutout-glow"></div>
+            <img src="assets/img/abood-cutout.png" alt="عبد الرحمن" class="hero-cutout-img">
           </div>
 
           <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-snug mt-2 text-[var(--paper)]">
@@ -136,13 +137,10 @@
           </div>
         </div>
 
-        <!-- Hero visual: Abood Personal Portrait Card (Desktop only) -->
-        <div class="hidden lg:flex items-center justify-center order-2" data-reveal style="--reveal-delay: 150ms">
-          <div class="w-80 sm:w-96 hero-portrait-frame">
-            <div class="aspect-[3/4] rounded-xl overflow-hidden border-2 border-[var(--gold)] shadow-2xl">
-              <img src="assets/img/abood-profile.png" alt="مطور الويب والذكاء الاصطناعي عبد الرحمن" class="w-full h-full object-cover object-top">
-            </div>
-          </div>
+        <!-- Hero visual: Cutout Portrait with Ambient Glow (Desktop only) -->
+        <div class="hidden lg:flex items-center justify-center order-2 hero-cutout-container" data-reveal style="--reveal-delay: 150ms">
+          <div class="hero-cutout-glow"></div>
+          <img src="assets/img/abood-cutout.png" alt="مطور الويب والذكاء الاصطناعي عبد الرحمن" class="hero-cutout-img">
         </div>
       </div>
 

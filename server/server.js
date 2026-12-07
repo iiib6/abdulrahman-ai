@@ -2,7 +2,7 @@
    عبود | Portfolio — Server (Node.js + Express)
    تشغيل: npm start  →  http://localhost:3000
    لوحة التحكم: http://localhost:3000/admin.html
-   الباسورد: غيّره من المتغير ADMIN_PASSCODE أو من الافتراضي
+   الباسورد: يُضبط حصراً من متغير البيئة ADMIN_PASSCODE (لا توجد قيمة افتراضية بالكود)
    ============================================================ */
 
 require("dotenv").config();
@@ -22,7 +22,8 @@ const SITE_FILE = path.join(DATA_DIR, "site.json");
 const IMG_DIR = path.join(ROOT, "assets", "img");
 
 const PORT = process.env.PORT || 3000;
-const PASSCODE = process.env.ADMIN_PASSCODE || "aabbddaA1";
+const PASSCODE = process.env.ADMIN_PASSCODE || crypto.randomBytes(8).toString("hex");
+const PASSCODE_IS_TEMP = !process.env.ADMIN_PASSCODE;
 
 const DEFAULT_SITE = require("./siteDefaults");
 
@@ -181,7 +182,7 @@ let siteContent = loadSite();
 
 /* ---------- Auth (توكن مشفّر وموقّع HMAC يبقى شغال حتى بعد إعادة تشغيل السيرفر) ---------- */
 
-const AUTH_SECRET = process.env.SESSION_SECRET || PASSCODE || "aboud_secret_key_2026";
+const AUTH_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
 const sessions = new Map();
 const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000; // صلاحية أسبوع كامل
 
@@ -448,5 +449,8 @@ app.listen(PORT, () => {
   console.log("  عبد الرحمن | Portfolio");
   console.log("  الموقع:        http://localhost:" + PORT);
   console.log("  لوحة التحكم:   http://localhost:" + PORT + "/orthodontics.html");
+  if (PASSCODE_IS_TEMP) {
+    console.log("  تنبيه: ADMIN_PASSCODE غير مضبوط بالبيئة — باسورد مؤقت لهذه الجلسة فقط: " + PASSCODE);
+  }
   console.log("==========================================");
 });

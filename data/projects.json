@@ -25,5 +25,17 @@
       "Webhooks"
     ],
     "image": "assets/img/upload-1785698035422-11688dea.jpg"
+  },
+  {
+    "id": "7c2e1a4b-5d3f-4e8a-9b1c-2f6d8a3e5b47",
+    "title": "اللمعة الذهبية — Luma Gold",
+    "description": "موقع شركة اللمعة الذهبية لاستيراد الذهب والمجوهرات في الفلوجة. يعرض خدمات الشركة في بيع الذهب بالمفرد وشراء وتبديل الذهب القديم، بهوية بصرية فاخرة تناسب مجال المجوهرات وتجربة تصفح سريعة ومتجاوبة مع الجوال.",
+    "tags": [
+      "HTML5 / CSS3",
+      "JavaScript",
+      "Responsive Design",
+      "UI/UX"
+    ],
+    "image": "https://lumaagold.onrender.com/images/company-sign.jpg"
   }
 ]

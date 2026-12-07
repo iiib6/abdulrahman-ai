@@ -29,10 +29,25 @@ const DEFAULT_SITE = require("./siteDefaults");
 
 const app = express();
 
-// إعداد ترويسات الأمان Helmet مع السماح بالخطوط والـ CDNs المطلوبة
+// إعداد ترويسات الأمان Helmet + سياسة CSP مضبوطة على مصادر الموقع الفعلية
+// scriptSrc تتضمن unsafe-inline لأن المتجر ولوحة التحكم يولّدان أزراراً بمعالجات onclick داخل القوالب
 app.use(
   helmet({
-    contentSecurityPolicy: false, // تجنب تعارض خطوط جوجل ومكتبات CDN
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net"],
+        fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net"],
+        imgSrc: ["'self'", "data:", "blob:", "https:"],
+        connectSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"],
+        frameAncestors: ["'self'"],
+        workerSrc: ["'self'"],
+      },
+    },
     crossOriginEmbedderPolicy: false,
   })
 );
